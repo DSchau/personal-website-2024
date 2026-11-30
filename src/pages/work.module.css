@@ -53,3 +53,47 @@
   margin: 0;
   padding: 0;
 }
+.container > p.resume {
+  padding: 0 0 var(--padding-md);
+  text-align: center;
+  font-size: var(--text-md);
+}
+
+.resume a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--text-accent-color);
+  text-decoration: underline;
+  text-decoration-color: var(--border-color);
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 150ms ease-out;
+}
+
+.resume a:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+
+.icon {
+  display: block;
+  flex: none;
+}
+
+.arrow {
+  transition: transform 200ms var(--ease-fn);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .resume a:hover .arrow {
+    animation: resume-arrow 900ms ease-in-out infinite;
+  }
+}
+
+.resume a:focus-visible .arrow {
+  transform: translateY(1px);
+}
+
+@keyframes resume-arrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}

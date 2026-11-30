@@ -36,7 +36,7 @@
   location: Fully remote
   employer: Gatsby
   date: "2018-2023"
-  description: "I joined [Gatsby](https://gatsbyjs.com) in 2018 as employee #11 as an engineer on the open-source team. I eventually ended up leading a team of 25+ containing all of Product, Engineering, and Design and we grew our revenue from 40K to over 5M and were successfully acquired by [Netlify](https://netlify.com) in 2023. I received an honorary co-founder title to celebrate my impact on Gatsby's success by the board and the two co-founders of Gatsby"
+  description: "I joined [Gatsby](https://gatsbyjs.com) in 2018 as employee #11 as an engineer on the open-source team. I eventually ended up leading a team of 25+ containing all of Product, Engineering, and Design and we grew our revenue from 40K to over 5M and were successfully acquired by [Netlify](https://netlify.com) in 2023. I received an honorary co-founder title to celebrate my impact on Gatsby's success by the board and the two co-founders of Gatsby."
   highlights:
     - Created the SaaS product Gatsby Cloud which grew customer base from zero to over 1K+ paid customers (100 enterprise!) and over 5M ARR
     - Shipped four major releases of the Gatsby open-source web framework, culminating in one of the most popular open-source projects of all time (50k+ GitHub stars) that as of 2023 powers 0.3% of the web
@@ -48,7 +48,7 @@
   description: Built some fun projects for some amazing companies. Helped enterprises modernize their web stack, and embrace modern technologies like React and Node.js.
   highlights:
     - Built an Ionic hybrid mobile application for truck drivers used by over 10K weekly users
-    - Built a real-time chat platform backed by Firebase and web components (Polymer).
+    - Built a real-time chat platform backed by Firebase and web components (Polymer)
     - Modernized frontend platform for 1000+ person company and standardized on React and Redux
 - title: Senior Application Developer
   location: Omaha, NE

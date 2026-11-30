@@ -3,6 +3,7 @@ import type { ImageMetadata } from 'astro'
 
 import Layout from '@/layouts/Layout.astro'
 import work from '@/assets/work.yaml'
+import profile from '@/assets/profile.yaml'
 
 import { Company } from '@/components/company/company.tsx'
 
@@ -83,9 +84,10 @@ const processedWork = work.map((experience: any) => ({
   });
 </script>
 
-<Layout title="Work" scene="trail" copy="**I like building things and solving problems**. I started my career as a front-end engineer and have grown into executive positions and a leader of organizations. I build great products, great teams, and great leaders.">
+<Layout title="Work" scene="trail" copy={profile.summary}>
 	<div class={styles.container}>
 		<h2 class="section-title">My work</h2>
+		<p class={styles.resume}><a href="/resume.pdf" download="dustin-schau-resume.pdf"><svg class={styles.icon} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class={styles.arrow}><path d="M8 2v8" /><path d="M5 7l3 3 3-3" /></g><path d="M3 13h10" /></svg>Download résumé</a></p>
 		<ul>
 			{
 				processedWork.map((experience: any) => {

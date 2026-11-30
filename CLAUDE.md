@@ -68,6 +68,10 @@ Uses **Astro Content Collections** with the Content Layer API (defined in `src/c
   - Uses Cloudflare DNS API for MX lookups
   - Sends formatted emails to website owner
 
+**Résumé PDF** (`/resume.pdf`, linked from `/work`):
+- Prerendered by `src/pages/resume.pdf.ts` from the data behind `/work`: `work.yaml`, `contact.yaml`, `meta.yaml`, and `profile.yaml` (headline, location, and the summary that's also the `/work` intro)
+- Laid out by hand with `pdf-lib` in `src/lib/resume-pdf.ts`: Geist Serif for the name and employers, Helvetica for body text. Always exactly one US Letter page: type scales down to `MIN_SCALE`, and if it still overflows, content is dropped (oldest highlights first, then descriptions, then roles). `tests/resume-pdf.test.mjs` checks this
+
 **Dynamic Pages**:
 - `/posts/[...slug].astro` - Individual blog post pages
   - Uses `getStaticPaths()` with `getCollection('posts')` for prerendering
