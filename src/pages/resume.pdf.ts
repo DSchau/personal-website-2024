@@ -27,8 +27,6 @@ export const GET: APIRoute = async () => {
 	const host = SITE.host
 	links.splice(1, 0, { href: SITE.origin, label: host, icon: 'website' })
 
-	const updated = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })
-
 	const { bytes } = await renderResume({
 		name: meta.title,
 		headline: profile.headline,
@@ -38,7 +36,6 @@ export const GET: APIRoute = async () => {
 		roles: work as ResumeRole[],
 		// arrayBufferPlugin (astro.config.mjs) loads fonts as ArrayBuffers; Astro types them as URLs
 		serifFont: serifFont as unknown as ArrayBuffer,
-		footer: `${host}/work · Updated ${updated}`,
 	})
 
 	return new Response(new Uint8Array(bytes), {

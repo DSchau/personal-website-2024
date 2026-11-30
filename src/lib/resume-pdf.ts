@@ -48,7 +48,6 @@ export interface ResumeInput {
   roles: ResumeRole[]
   /** Geist Serif, used for the name and employer names */
   serifFont: ArrayBuffer | Uint8Array
-  footer?: string
 }
 
 // US Letter
@@ -343,18 +342,6 @@ function layout(input: ResumeInput, content: Content, fonts: Fonts, scale: numbe
 
   const bottom = L.y - bodySize * 0.3
 
-  if (page && input.footer) {
-    const footerSize = 6.75 * s
-    const footer = encodable(input.footer, fonts.sans)
-    page.drawText(footer, {
-      x: PAGE_WIDTH / 2 - fonts.sans.widthOfTextAtSize(footer, footerSize) / 2,
-      y: MARGIN_BOTTOM - 20,
-      size: footerSize,
-      font: fonts.sans,
-      color: FAINT,
-    })
-  }
-
   return { bottom, links: L.links, roles: content.roles.length }
 }
 
@@ -451,7 +438,7 @@ export async function renderResume(input: ResumeInput): Promise<ResumeResult> {
   doc.setTitle(`${input.name} — Résumé`)
   doc.setAuthor(input.name)
   doc.setSubject(input.headline)
-  doc.setCreator(input.footer ?? input.name)
+  doc.setCreator(input.name)
   doc.setProducer('pdf-lib')
 
   return { bytes: await doc.save(), scale, trimmed }
