@@ -105,9 +105,9 @@
 }
 
 .experience ul.artifacts {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: var(--padding-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-s);
   margin: var(--padding-md) 0 0;
   padding: 0;
   list-style: none;
@@ -118,35 +118,70 @@
   padding: 0;
 }
 
+/* thumbnail beside title and blurb; the whole row is the link */
 .artifact {
   display: flex;
-  flex-direction: column;
-  gap: 0.25em;
-  height: 100%;
-  padding: var(--padding-md);
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
+  align-items: flex-start;
+  gap: var(--padding-md);
+  padding: 0.4rem;
+  margin: -0.4rem;
+  border-radius: 8px;
   color: inherit;
   text-decoration: none;
-  transition: border-color 150ms ease-out, transform 200ms var(--ease-fn);
+  transition: background-color 150ms ease-out;
 }
 
 .artifact:is(:hover, :focus-visible) {
-  border-color: var(--text-accent-color);
+  background-color: var(--highlight-soft);
+}
+
+.artifact-image {
+  flex: none;
+  margin: 0;
+  max-width: none;
+  width: clamp(6.5rem, 28%, 9.5rem);
+  height: auto;
+  aspect-ratio: 1.91;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--border-color), transparent 50%);
+  transition: transform 200ms var(--ease-fn);
+}
+
+/* no og:image: a quiet tile with the site's name */
+span.artifact-image {
+  display: grid;
+  place-items: center;
+  font-family: var(--header-font);
+  font-size: var(--text-s);
+  color: var(--text-accent-color);
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .artifact:hover {
+  .artifact:hover .artifact-image {
     transform: translateY(-1px);
   }
 }
 
-.artifact-meta {
-  font-size: var(--text-s);
-  color: var(--text-accent-color);
+.artifact-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  min-width: 0;
 }
 
 .artifact-title {
   font-family: var(--header-font);
   line-height: 1.3;
+}
+
+.artifact-note {
+  font-size: var(--text-md);
+  line-height: 1.45;
+}
+
+.artifact-meta {
+  font-size: var(--text-s);
+  color: var(--text-accent-color);
 }

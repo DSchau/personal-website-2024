@@ -28,6 +28,11 @@
     - "**Git-native filesystem.** Shipped a radically new Postman in a contained manner (git-native filesystem) that de-risked and validated next-generation product capabilities including first-class git integration, native filesystem support, and the v3 specification—the foundation for the next decade of API development by teams of both humans and AI agents"
     - "**New protocols and platform breadth.** Launched AI request and MCP request from zero to thousands of users, and shipped collection runner and CLI support for gRPC and GraphQL"
     - "**Built a top-tier global team.** Led, cultivated, and grew a first-class, product-minded engineering team with hubs in the SF Bay Area and Bangalore, India"
+  artifacts:
+    - title: MCP Night at WorkOS
+      note: Spoke at the first ever MCP Night in SF
+      kind: Talk
+      href: https://www.youtube.com/watch?v=V9_pZtYBA5k
 - title: Senior Director, Engineering
   location: Fully remote
   employer: Netlify
@@ -50,6 +55,7 @@
       kind: Podcast
       href: https://syntax.fm/show/631/supper-club-why-netlify-bought-gatsby-graphql-data-layer-and-headless-cms-with-dustin-schau
     - title: "Beyond Static: Building Dynamic Apps with Gatsby"
+      note: My first ever webinar!
       kind: Webinar
       href: https://www.youtube.com/watch?v=BrBK4yxodXA
 - title: Principal Consultant
@@ -62,7 +68,8 @@
     - Built a real-time chat platform backed by Firebase and web components (Polymer)
     - Modernized frontend platform for 1000+ person company and standardized on React and Redux
   artifacts:
-    - title: css-in-js-playground, in CSS-Tricks' Front-End Tools of 2017
+    - title: "Front-End Tools: My Favorite Finds of 2017"
+      note: My web app (https://css-in-js-playground.com) was shared by CSS-Tricks
       kind: Feature
       href: https://css-tricks.com/front-end-tools-favorite-finds-2017/
 - title: Senior Application Developer
