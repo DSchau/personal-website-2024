@@ -37,14 +37,13 @@ const processedWork = await Promise.all(work.map(async (experience: any) => ({
 	...experience,
 	description: marked.parseInline(experience.description),
 	highlights: experience.highlights?.map((highlight: string) => marked.parseInline(highlight)),
-	artifacts: experience.artifacts && await Promise.all(experience.artifacts.map(async (artifact: Artifact) => ({
+	artifacts: experience.artifacts && await Promise.all([...experience.artifacts].sort((a: Artifact, b: Artifact) => +new Date(b.date) - +new Date(a.date)).map(async (artifact: Artifact) => ({
 		...artifact,
-		host: new URL(artifact.href).host.replace(/^www\./, ''),
 		image: (await artifactThumbnail(artifact.href)) ? `/og/artifacts/${artifactSlug(artifact.href)}.webp` : null,
 	}))),
 })))
 
-interface Artifact { title: string; href: string; kind?: string; note?: string }
+interface Artifact { title: string; href: string; date: Date; note?: string }
 
 ---
 
@@ -101,8 +100,13 @@ interface Artifact { title: string; href: string; kind?: string; note?: string }
 				processedWork.map((experience: any) => {
 					return (
 						<li class={styles.experience}>
-							<h3 class={[styles.employer].concat(experience.employer.toLowerCase()).join(' ')}><Company name={experience.employer} logo={LOGOS[experience.employer]} /></h3>
-							<h4 class={styles['job-title']}>{experience.title}<span class={styles.date}>, {experience.date}</span></h4>
+							<header class={styles.role}>
+								<div>
+									<h3 class={[styles.employer].concat(experience.employer.toLowerCase()).join(' ')}><Company name={experience.employer} logo={LOGOS[experience.employer]} /></h3>
+									<h4 class={styles['job-title']}>{experience.title}</h4>
+								</div>
+								<span class={styles.date}>{experience.date}</span>
+							</header>
 							<p set:html={experience.description} />
 							{experience.highlights && experience.highlights.length > 0 && (
 								<ul>
@@ -114,17 +118,17 @@ interface Artifact { title: string; href: string; kind?: string; note?: string }
 									</ul>
 							)}
 							{experience.artifacts?.length > 0 && (
-								<ul class={styles.artifacts} aria-label={`Work from ${experience.employer}`}>
-									{experience.artifacts.map((artifact: Artifact & { host: string; image: string | null }) => (
+								<ul class={styles.artifacts} aria-label={`Featured work from ${experience.employer}`}>
+									{experience.artifacts.map((artifact: Artifact & { image: string | null }) => (
 										<li>
 											<a href={artifact.href} class={styles.artifact}>
 												{artifact.image
 													? <img class={styles['artifact-image']} src={artifact.image} alt="" width={THUMB_WIDTH} height={THUMB_HEIGHT} loading="lazy" decoding="async" />
-													: <span class={styles['artifact-image']} aria-hidden="true">{artifact.host}</span>}
+													: <span class={styles['artifact-image']} aria-hidden="true" />}
 												<span class={styles['artifact-text']}>
 													<span class={styles['artifact-title']}>{artifact.title}</span>
+													<time class={styles['artifact-date']} datetime={new Date(artifact.date).toISOString().slice(0, 10)}>{new Date(artifact.date).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
 													{artifact.note && <span class={styles['artifact-note']}>{artifact.note}</span>}
-													<span class={styles['artifact-meta']}>{artifact.kind ? `${artifact.kind} · ` : ''}{artifact.host}</span>
 												</span>
 											</a>
 										</li>

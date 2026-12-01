@@ -48,6 +48,21 @@
   top: -2px;
 }
 
+.role {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--padding-lg);
+}
+
+.role .date {
+  flex: none;
+  font-family: var(--header-font);
+  font-size: var(--h4-size);
+  color: var(--text-accent-color);
+  text-align: right;
+}
+
 .job-title {
   color: var(--text-accent-color);
   margin: 0;
@@ -105,12 +120,23 @@
 }
 
 .experience ul.artifacts {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--padding-s);
-  margin: var(--padding-md) 0 0;
-  padding: 0;
+  gap: var(--padding-md);
+  margin: var(--padding-xl) 0 var(--padding-md);
+  padding: var(--padding-xl) 0 0;
   list-style: none;
+}
+
+/* short rule, so it doesn't read as the divider between roles */
+.experience ul.artifacts::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3rem;
+  border-top: 1px solid var(--border-color);
 }
 
 .artifacts li {
@@ -118,70 +144,69 @@
   padding: 0;
 }
 
-/* thumbnail beside title and blurb; the whole row is the link */
+/* numbered like footnotes: index, small thumbnail, then title and note */
 .artifact {
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: center;
   gap: var(--padding-md);
-  padding: 0.4rem;
-  margin: -0.4rem;
-  border-radius: 8px;
   color: inherit;
   text-decoration: none;
-  transition: background-color 150ms ease-out;
-}
-
-.artifact:is(:hover, :focus-visible) {
-  background-color: var(--highlight-soft);
 }
 
 .artifact-image {
-  flex: none;
   margin: 0;
   max-width: none;
-  width: clamp(6.5rem, 28%, 9.5rem);
+  width: 100%;
   height: auto;
   aspect-ratio: 1.91;
   object-fit: cover;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  background: color-mix(in oklab, var(--border-color), transparent 50%);
-  transition: transform 200ms var(--ease-fn);
+  border-radius: 2px;
 }
 
-/* no og:image: a quiet tile with the site's name */
+/* no og:image: a quiet tile */
 span.artifact-image {
-  display: grid;
-  place-items: center;
-  font-family: var(--header-font);
-  font-size: var(--text-s);
-  color: var(--text-accent-color);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .artifact:hover .artifact-image {
-    transform: translateY(-1px);
-  }
+  display: block;
+  background: var(--border-color);
 }
 
 .artifact-text {
   display: flex;
   flex-direction: column;
-  gap: 0.15em;
+  align-items: flex-start;
+  gap: 0.2rem;
   min-width: 0;
 }
 
+/* same highlighter as links in running text */
 .artifact-title {
+  --ink: color-mix(in oklab, var(--highlight), #2563eb 35%);
+
   font-family: var(--header-font);
-  line-height: 1.3;
+  line-height: 1.25;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 0.1em no-repeat,
+    linear-gradient(var(--highlight-soft), var(--highlight-soft)) 0 100% / 100% 0 no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 120ms ease-out;
+}
+
+.artifact:is(:hover, :focus-visible) .artifact-title {
+  background-size: 100% 0.1em, 100% 0.45em;
 }
 
 .artifact-note {
-  font-size: var(--text-md);
-  line-height: 1.45;
-}
-
-.artifact-meta {
   font-size: var(--text-s);
   color: var(--text-accent-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artifact-title { transition: none; }
+}
+
+.artifact-date {
+  font-size: var(--text-xs);
+  color: var(--text-accent-color);
+  font-variant-numeric: tabular-nums;
 }
