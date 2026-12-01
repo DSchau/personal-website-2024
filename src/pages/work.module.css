@@ -64,14 +64,20 @@
   align-items: center;
   gap: 0.4em;
   color: var(--text-accent-color);
-  text-decoration: underline;
-  text-decoration-color: var(--border-color);
-  text-underline-offset: 0.25em;
-  transition: text-decoration-color 150ms ease-out;
+  /* the running-text highlighter (typography.css) goes on the words, not under the icon */
+  background: none;
 }
 
-.resume a:is(:hover, :focus-visible) {
-  text-decoration-color: currentColor;
+.resume a span {
+  --ink: color-mix(in oklab, var(--highlight), #2563eb 35%);
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 0.1em no-repeat,
+    linear-gradient(var(--highlight-soft), var(--highlight-soft)) 0 100% / 100% 0 no-repeat;
+  transition: background-size 120ms ease-out;
+}
+
+.resume a:is(:hover, :focus-visible) span {
+  background-size: 100% 0.1em, 100% 0.45em;
 }
 
 .icon {
@@ -96,4 +102,51 @@
 @keyframes resume-arrow {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(2px); }
+}
+
+.experience ul.artifacts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--padding-md);
+  margin: var(--padding-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.artifacts li {
+  margin: 0;
+  padding: 0;
+}
+
+.artifact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  height: 100%;
+  padding: var(--padding-md);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 150ms ease-out, transform 200ms var(--ease-fn);
+}
+
+.artifact:is(:hover, :focus-visible) {
+  border-color: var(--text-accent-color);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .artifact:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.artifact-meta {
+  font-size: var(--text-s);
+  color: var(--text-accent-color);
+}
+
+.artifact-title {
+  font-family: var(--header-font);
+  line-height: 1.3;
 }

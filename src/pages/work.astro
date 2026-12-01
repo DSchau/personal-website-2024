@@ -35,7 +35,11 @@ const LOGOS: { [key: string]: ImageMetadata } = {
 const processedWork = work.map((experience: any) => ({
 	...experience,
 	description: marked.parseInline(experience.description),
-	highlights: experience.highlights?.map((highlight: string) => marked.parseInline(highlight))
+	highlights: experience.highlights?.map((highlight: string) => marked.parseInline(highlight)),
+	artifacts: experience.artifacts?.map((artifact: { title: string; href: string; kind?: string }) => ({
+		...artifact,
+		host: new URL(artifact.href).host.replace(/^www\./, ''),
+	})),
 }))
 
 ---
@@ -87,7 +91,7 @@ const processedWork = work.map((experience: any) => ({
 <Layout title="Work" scene="trail" copy={profile.summary}>
 	<div class={styles.container}>
 		<h2 class="section-title">My work</h2>
-		<p class={styles.resume}><a href="/resume.pdf" download="dustin-schau-resume.pdf"><svg class={styles.icon} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class={styles.arrow}><path d="M8 2v8" /><path d="M5 7l3 3 3-3" /></g><path d="M3 13h10" /></svg>Download résumé</a></p>
+		<p class={styles.resume}><a href="/resume.pdf" download="dustin-schau-resume.pdf"><svg class={styles.icon} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class={styles.arrow}><path d="M8 2v8" /><path d="M5 7l3 3 3-3" /></g><path d="M3 13h10" /></svg><span>Download résumé</span></a></p>
 		<ul>
 			{
 				processedWork.map((experience: any) => {
@@ -104,6 +108,18 @@ const processedWork = work.map((experience: any) => ({
 										)
 									})}
 									</ul>
+							)}
+							{experience.artifacts?.length > 0 && (
+								<ul class={styles.artifacts} aria-label={`Work from ${experience.employer}`}>
+									{experience.artifacts.map((artifact: { title: string; href: string; host: string; kind?: string }) => (
+										<li>
+											<a href={artifact.href} class={styles.artifact}>
+												<span class={styles['artifact-meta']}>{artifact.kind ? `${artifact.kind} · ` : ''}{artifact.host}</span>
+												<span class={styles['artifact-title']}>{artifact.title}</span>
+											</a>
+										</li>
+									))}
+								</ul>
 							)}
 						</li>
 					)
