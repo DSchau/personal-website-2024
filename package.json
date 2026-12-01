@@ -27,7 +27,6 @@
     "@unpic/astro": "^1.0.2",
     "astro": "^7.3.5",
     "astro-icon": "^1.2.0",
-    "env-ci": "^11.2.0",
     "marked": "^18.1.0",
     "medium-zoom": "^1.1.0",
     "octokit": "^5.0.5",
