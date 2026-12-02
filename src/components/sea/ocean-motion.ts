@@ -11,7 +11,7 @@
  * falls and tilts with the water under it.
  */
 import { type OceanConfig, OceanField } from './ocean'
-import { paint } from './palette'
+import { paint, pinLight } from './palette'
 
 const dark = window.matchMedia('(prefers-color-scheme: dark)')
 
@@ -101,6 +101,9 @@ function start(root: HTMLElement) {
   // re-fit (and redraw, so a still frame stays sharp) on resize; with reduced motion that's all we do
   new ResizeObserver(() => { resize(); draw(t) }).observe(root)
   dark.addEventListener('change', () => { resolveInk(); draw(t) })
+  // paper is always light (the dark tokens are screen-only), so print in the light ink
+  addEventListener('beforeprint', () => { ink = pinLight(color); draw(t) })
+  addEventListener('afterprint', () => { resolveInk(); draw(t) })
   if (reduced) return
   // the still frame is already up; set it rolling once the page has loaded and gone quiet, so it never competes with loading
   whenIdle(() => new IntersectionObserver(([e]) => {

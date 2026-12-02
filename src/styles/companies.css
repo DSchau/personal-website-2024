@@ -8,7 +8,7 @@
 }
 
 /* the brand colours, lifted to read on dark */
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root {
     --adapt-color: #f2efe9;
     --netlify-color: #4fd1c5;

@@ -11,12 +11,8 @@
   :root {
     font-size: 12pt;
 
-    /* paper is white, whatever the screen scheme */
+    /* paper is white, whatever the screen scheme (the dark tokens are screen-only) */
     color-scheme: light;
-    --text-color: #222;
-    --text-accent-color: #444;
-    --bg-color: #fefefe;
-    --border-color: #eee;
   }
 
   body {

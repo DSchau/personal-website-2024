@@ -81,7 +81,7 @@
 
   color: var(--border-color);
 }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   .header {
     background-color: #26282c;
     border-color: #33363c;

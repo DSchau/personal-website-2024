@@ -5,7 +5,7 @@ import test from "node:test";
 import { DARK, LIGHT, paint, pinLight, schemeStyle } from "../src/components/sea/palette.ts";
 
 const css = readFileSync(new URL("../src/styles/variables.css", import.meta.url), "utf8");
-const [light, dark] = css.split("@media (prefers-color-scheme: dark)");
+const [light, dark] = css.split("@media screen and (prefers-color-scheme: dark)");
 const value = (block, name) => block.match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1].trim();
 
 // the scenes inline these values (as var() fallbacks, and in standalone SVGs), so the stylesheet mustn't drift from them

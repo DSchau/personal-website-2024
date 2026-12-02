@@ -185,7 +185,7 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   .meta {
     color: #918c83;
   }
