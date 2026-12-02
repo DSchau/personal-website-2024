@@ -1,4 +1,9 @@
-import { H, INK, PAPER, W, renderStaticScene } from "@/components/footer/scene";
+import { H, W, renderStaticScene } from "@/components/footer/scene";
+import { LIGHT, pinLight } from "@/components/sea/palette";
+
+// the card is always light (and satori/resvg don't do CSS variables)
+const INK = LIGHT["scene-ink"];
+const PAPER = LIGHT.paper;
 
 const CARD_W = 1200;
 const CARD_H = 620;
@@ -31,7 +36,7 @@ export const OGScene = ({ tags, title, excerpt }: { tags: string[]; title: strin
 
   // every card uses the footer's own tints (renderStaticScene's defaults);
   // only the hills and the crop vary per post
-  const svg = renderStaticScene({ seed, reflectionsSeed: seed + 1 })
+  const svg = pinLight(renderStaticScene({ seed, reflectionsSeed: seed + 1 }))
     .replace(`viewBox="0 0 ${W} ${H}"`, `viewBox="${vx} ${VIEW_Y} ${VIEW_W} ${VIEW_H}"`)
     .replace(`width="${W}" height="${H}"`, `width="${CARD_W}" height="${BAND_H}"`);
   const src = `data:image/svg+xml,${encodeURIComponent(svg)}`;

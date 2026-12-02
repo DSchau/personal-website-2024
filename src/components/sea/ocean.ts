@@ -220,7 +220,7 @@ export interface OceanConfig {
   ocean: Ocean
   box: { x: number; y: number; w: number; h: number }
   align: string
-  /** the lines' ink (default: the site's black; the homepage inks its water indigo, see wash.ts) */
+  /** the lines' ink, any CSS colour incl. var() (default: the scene ink; the homepage inks its water indigo, see wash.ts) */
   color?: string
 }
 

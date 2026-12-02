@@ -12,25 +12,26 @@
  * in the near field and its grass.
  */
 import { SEA_BOX } from './ocean'
+import { paint } from './palette'
 import { SEA } from './scene'
 
 /** the water's ink: a deep blue-black */
-export const WATER_INK = '#1c294d'
+export const WATER_INK = paint('water-ink')
 
 /** the footer grass's ink: a deep green-black (the grass's version of WATER_INK) */
-export const GRASS_INK = '#34552b'
+export const GRASS_INK = paint('grass-ink')
 
-const SKY = '#fbe7d6'
-const SUN = '#f4c3a0'
+const SKY = paint('wash-sky')
+const SUN = paint('wash-sun')
 
 /** the shared wash colours (the footer's bay + haze use them too, see footer/scene.ts) */
-export const WASH = { sky: SKY, sun: SUN, water: '#e1ebee', grass: '#e6ecda' }
+export const WASH = { sky: SKY, sun: SUN, water: paint('wash-water'), grass: paint('wash-grass') }
 
 /**
  * The sun disc's fill. The sun is drawn at 35% opacity (sea.module.css), so
  * this is a little stronger than SUN to land at the same faint warmth.
  */
-export const SUN_FILL = '#f2bb93'
+export const SUN_FILL = paint('sun-fill')
 
 /** the washes, as SVG markup in the sea's viewBox (pointer-events off, so hovering the sun still works) */
 export function seaWash() {
@@ -47,7 +48,7 @@ export function seaWash() {
     `<clipPath id="wash-above"><rect x="${B.x}" y="${B.y - 400}" width="${B.w}" height="${hz - B.y + 400}"/></clipPath>` +
     `<clipPath id="wash-below"><rect x="${B.x}" y="${hz}" width="${B.w}" height="${B.y + B.h - hz + 400}"/></clipPath>` +
     `</defs>` +
-    `<g style="mix-blend-mode:multiply" pointer-events="none" stroke="none">` +
+    `<g style="mix-blend-mode:var(--wash-blend, multiply)" pointer-events="none" stroke="none">` +
     `<rect x="${B.x - 400}" y="${B.y}" width="${B.w + 800}" height="${hz - B.y}" fill="url(#wash-sky)"/>` +
     // the glow, in two halves split at the horizon. The sky half has to fade out before the top of the scene,
     // or it's cut off there in a hard edge; wide screens crop the top (slice), so ocean-motion.ts squashes it

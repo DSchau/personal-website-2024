@@ -7,6 +7,17 @@
   --up-color: rgb(0, 82, 155);
 }
 
+/* the brand colours, lifted to read on dark */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --adapt-color: #f2efe9;
+    --netlify-color: #4fd1c5;
+    --gatsby-color: #a47de0;
+    --opi-color: #ef5a63;
+    --up-color: #5b9bdf;
+  }
+}
+
 .adapt {
   color: var(--adapt-color);
 }

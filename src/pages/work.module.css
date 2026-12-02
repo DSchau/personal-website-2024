@@ -21,7 +21,7 @@
   margin: 0;
   padding: var(--padding-lg) 0;
 
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--border-color);
 }
 
 /* nothing above the first entry but the section title */
@@ -84,7 +84,7 @@
 }
 
 .resume a span {
-  --ink: color-mix(in oklab, var(--highlight), #2563eb 35%);
+  --ink: var(--link-ink);
   background:
     linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 0.1em no-repeat,
     linear-gradient(var(--highlight-soft), var(--highlight-soft)) 0 100% / 100% 0 no-repeat;
@@ -180,7 +180,7 @@ span.artifact-image {
 
 /* same highlighter as links in running text */
 .artifact-title {
-  --ink: color-mix(in oklab, var(--highlight), #2563eb 35%);
+  --ink: var(--link-ink);
 
   font-family: var(--header-font);
   line-height: 1.25;

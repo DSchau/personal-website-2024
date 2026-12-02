@@ -11,14 +11,19 @@
  * falls and tilts with the water under it.
  */
 import { type OceanConfig, OceanField } from './ocean'
+import { paint } from './palette'
 
-const INK = '#161616'
+const dark = window.matchMedia('(prefers-color-scheme: dark)')
 
 function start(root: HTMLElement) {
   const canvas = root.querySelector<HTMLCanvasElement>('[data-ocean-canvas]')
   const ctx = canvas?.getContext('2d')
   if (!canvas || !ctx) return
-  const { ocean, box: BOX, align, color = INK } = JSON.parse(root.dataset.ocean!) as OceanConfig
+  const { ocean, box: BOX, align, color = paint('scene-ink') } = JSON.parse(root.dataset.ocean!) as OceanConfig
+  // the ink is CSS (a var() that follows the colour scheme): the canvas resolves it to a colour it can stroke with
+  let ink = ''
+  const resolveInk = () => { canvas.style.color = color; ink = getComputedStyle(canvas).color }
+  resolveInk()
   const alignMid = align.startsWith('xMid')
   const field = new OceanField(ocean)
 
@@ -60,7 +65,7 @@ function start(root: HTMLElement) {
     ctx.setTransform(1, 0, 0, 1, 0, 0)
     ctx.clearRect(0, 0, canvas.width, canvas.height)
     ctx.setTransform(k * dpr, 0, 0, k * dpr, (tx - BOX.x * k) * dpr, (ty - BOX.y * k) * dpr)
-    ctx.strokeStyle = color
+    ctx.strokeStyle = ink
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
     // batch by stroke width: one path per weight
@@ -95,6 +100,7 @@ function start(root: HTMLElement) {
   draw(0)
   // re-fit (and redraw, so a still frame stays sharp) on resize; with reduced motion that's all we do
   new ResizeObserver(() => { resize(); draw(t) }).observe(root)
+  dark.addEventListener('change', () => { resolveInk(); draw(t) })
   if (reduced) return
   // the still frame is already up; set it rolling once the page has loaded and gone quiet, so it never competes with loading
   whenIdle(() => new IntersectionObserver(([e]) => {

@@ -31,7 +31,7 @@ export function Writing() {
           <stop offset="1" stopColor={WASH.water} />
         </linearGradient>
       </defs>
-      <rect x={VIEW.x} y={seaTop} width={VIEW.w} height={VIEW.y + VIEW.h - seaTop} fill="url(#writing-wash)" stroke="none" style={{ mixBlendMode: 'multiply' }} />
+      <rect x={VIEW.x} y={seaTop} width={VIEW.w} height={VIEW.y + VIEW.h - seaTop} fill="url(#writing-wash)" stroke="none" style={{ mixBlendMode: 'var(--wash-blend, multiply)' as CSSProperties['mixBlendMode'] }} />
 
       {rows.map((row, i) => {
         if (row.writing) {

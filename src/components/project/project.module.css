@@ -81,3 +81,19 @@
 
   color: var(--border-color);
 }
+@media (prefers-color-scheme: dark) {
+  .header {
+    background-color: #26282c;
+    border-color: #33363c;
+    color: var(--text-color);
+  }
+
+  .header a {
+    color: var(--text-color);
+  }
+
+  .footer {
+    background-color: #17181b;
+    border-color: #2a2c31;
+  }
+}

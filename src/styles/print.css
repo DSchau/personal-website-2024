@@ -10,6 +10,13 @@
   /* 12pt body text; headings, spacing and ch-based measures are rem based, so they scale with it */
   :root {
     font-size: 12pt;
+
+    /* paper is white, whatever the screen scheme */
+    color-scheme: light;
+    --text-color: #222;
+    --text-accent-color: #444;
+    --bg-color: #fefefe;
+    --border-color: #eee;
   }
 
   body {
