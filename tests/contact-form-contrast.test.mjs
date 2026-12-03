@@ -54,8 +54,9 @@ test("light: fields keep the page background and border", () => {
 });
 
 test("contact form styles its fields with the input variables", () => {
-  for (const name of ["input-bg", "input-border-color", "input-placeholder-color"]) {
-    assert.ok(form.includes(`var(--${name})`), `uses --${name}`);
-  }
-  assert.match(form, /::placeholder/);
+  const rule = (selector) => form.match(new RegExp(`(?:^|\\})\\s*${selector}\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+  const fields = rule("input, textarea");
+  assert.match(fields, /background-color:\s*var\(--input-bg\)/);
+  assert.match(fields, /border:[^;]*var\(--input-border-color\)/);
+  assert.match(rule("input::placeholder, textarea::placeholder"), /color:\s*var\(--input-placeholder-color\)/);
 });
