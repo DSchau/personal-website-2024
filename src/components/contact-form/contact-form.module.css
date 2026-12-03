@@ -19,7 +19,14 @@
 
 input, textarea {
   border-radius: 0;
-  border: 2px solid var(--border-color);
+  border: 2px solid var(--input-border-color);
+  background-color: var(--input-bg);
+  color: var(--text-color);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--input-placeholder-color);
+  opacity: 1; /* Firefox fades placeholders by default */
 }
 
 input:focus, textarea:focus {

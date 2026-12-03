@@ -6,6 +6,10 @@
   --text-accent-color: #444;
   --bg-color: #fefefe;
   --border-color: #eee;
+  /* form fields (contact form) */
+  --input-bg: var(--bg-color);
+  --input-border-color: var(--border-color);
+  --input-placeholder-color: #757575;
   --highlight: #bfdbfe; /* nav/footer link marker on hover */
   --highlight-soft: #dbeafe; /* marker under the current page's nav link */
 
@@ -72,6 +76,9 @@
     --text-accent-color: #b3aea4;
     --bg-color: #111214;
     --border-color: #2a2c31;
+    --input-bg: #1a1b1f;
+    --input-border-color: #686c74;
+    --input-placeholder-color: var(--text-accent-color);
     --highlight: #1e3a8a;
     --highlight-soft: #172554;
 
