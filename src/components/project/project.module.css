@@ -92,6 +92,10 @@
     color: var(--text-color);
   }
 
+  .date {
+    color: var(--text-accent-color);
+  }
+
   .footer {
     background-color: #17181b;
     border-color: #2a2c31;
