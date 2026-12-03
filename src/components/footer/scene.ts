@@ -9,10 +9,11 @@
  * footer.tsx so CSS can animate them.
  */
 
+import { paint, schemeStyle } from '@/components/sea/palette'
 import { H, W, midRidge } from './family'
 export { H, W }
-export const INK = '#161616'
-export const PAPER = '#fefefe'
+export const INK = paint('scene-ink')
+export const PAPER = paint('paper')
 
 import { BRIDGE, renderBridge, withStrait } from './bridge'
 import { compactPaths } from './compact-path'
@@ -192,7 +193,7 @@ export function renderStaticScene(opts: StaticSceneOpts = {}): string {
   }
   for (const [w, d] of dots) out.push(`<path d="${d}" stroke-width="${w}" opacity=".45"/>`)
 
-  return compactPaths(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>${defs.join('')}</defs><g fill="none" stroke="${INK}" stroke-linecap="round">${out.join('')}</g></svg>`)
+  return compactPaths(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${schemeStyle()}<defs>${defs.join('')}</defs><g fill="none" stroke="${INK}" stroke-linecap="round">${out.join('')}</g></svg>`)
 }
 
 /* ---------- animated layers (rendered inline by footer.tsx) ---------- */

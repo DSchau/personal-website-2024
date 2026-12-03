@@ -49,7 +49,7 @@ li:nth-child(3n) .marker {
 
   background: linear-gradient(90deg, var(--ink-deep), var(--highlight) 18%, var(--highlight) 82%, var(--ink-deep));
   mask: var(--stroke) 0 0 / 100% 100% no-repeat;
-  mix-blend-mode: multiply;
+  mix-blend-mode: var(--blend);
   rotate: var(--tilt);
 
   opacity: 0;
@@ -87,7 +87,7 @@ a[aria-current='page'] .marker::before {
 
   background: var(--highlight);
   mask: var(--stroke) 0 0 / 100% 100% no-repeat;
-  mix-blend-mode: multiply;
+  mix-blend-mode: var(--blend);
   rotate: var(--tilt);
 
   transition: opacity 160ms ease-out;
