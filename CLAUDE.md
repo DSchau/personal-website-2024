@@ -47,6 +47,9 @@ Uses **Astro Content Collections** with the Content Layer API (defined in `src/c
    - Blog posts stored in `src/content/posts/` as Markdown files
    - The entry `id` is the URL slug: the directory/file name, or the `slug:` frontmatter field when set (several older posts use it). Render with `render(entry)` from `astro:content`
    - Schema includes: title, date, tags, excerpt, featured status, featuredImage, canonicalLink
+   - `draft: true` posts are only built in dev; production builds give them no page, so they're also absent from the sitemap, RSS and listings
+   - `unlisted: true` posts are published at their URL (and in the sitemap) but left out of `/posts`, the homepage and RSS
+   - Visibility rules live in `src/lib/post-visibility.ts` (`isRoutable`, `isListed`)
    - `lastModified` field is automatically added by the `remarkModifiedTime` plugin (uses git log)
    - Accessed via `getCollection('posts')`
 
@@ -65,9 +68,13 @@ Uses **Astro Content Collections** with the Content Layer API (defined in `src/c
   - `Layout.astro` emits og:image/twitter:image for every page via its `image` prop, defaulting to an `/api/og.png` card from the page title and description (`src/lib/og-image.ts` builds the URL); posts pass tags and excerpt, `/books` passes the prerendered `/og/books.png`
 
 - `/api/email.ts` - Contact form submission endpoint using Resend
-  - Email validation with MX record checks, Gravatar verification, and disposable email detection
+  - Email validation with normalization, MX record checks, and disposable email detection (`src/lib/contact-email.ts`); invalid input returns 400, an upstream DNS/Resend failure returns 502
   - Uses Cloudflare DNS API for MX lookups
   - Sends formatted emails to website owner
+
+**Résumé PDF** (`/resume.pdf`, linked from `/work`):
+- Prerendered by `src/pages/resume.pdf.ts` from the data behind `/work`: `work.yaml`, `contact.yaml`, `meta.yaml`, and `profile.yaml` (headline, location, and the summary that's also the `/work` intro)
+- Laid out by hand with `pdf-lib` in `src/lib/resume-pdf.ts`: Geist Serif for the name and employers, Helvetica for body text. Always exactly one US Letter page: type scales down to `MIN_SCALE`, and if it still overflows, content is dropped (oldest highlights first, then descriptions, then roles). `tests/resume-pdf.test.mjs` checks this
 
 **Dynamic Pages**:
 - `/posts/[...slug].astro` - Individual blog post pages
@@ -93,6 +100,7 @@ Uses **Astro Content Collections** with the Content Layer API (defined in `src/c
 **Rehype Configuration**:
 - `rehype-pretty-code` with Dracula theme for syntax highlighting
 - Custom visitors for empty lines and highlighted lines
+- `rehypeHeadingAnchors()` wraps each h2–h6 in a link to its own id (GitHub-style slugs from `rehypeHeadingIds`, e.g. `/posts/readme/#misc-metadata`), with a hover `#` styled in `typography.css`
 
 ### GitHub Integration
 Uses Octokit (`src/lib/octokit.ts`) with modified plugin configuration (excludes throttling plugin):
@@ -136,6 +144,6 @@ The adapter writes both trailing-slash variants of each source path to `_redirec
 - `compressHTML: true` keeps Astro's HTML-aware whitespace handling (Astro 7 defaults to JSX-style stripping, which removes spaces between inline elements)
 - Endpoints with a file extension (e.g. `/api/og.png`) can't be requested with a trailing slash since Astro 6
 - OG images are generated at runtime with custom fonts, not prerendered
-- Contact form has sophisticated email validation to prevent spam (MX records, Gravatar check, disposable email detection)
+- Contact form has sophisticated email validation to prevent spam (normalization, MX records, disposable email detection)
 - Blog posts support both `date` and `lastModified` (from git) frontmatter fields
 - The Octokit instance has the throttling plugin removed to avoid compatibility issues

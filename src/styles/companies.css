@@ -1,10 +1,21 @@
 :root {
   --adapt-color: #0f0e0e;
-  --postman-color: rgb(255, 108, 55);
+  --postman-color: rgb(214, 56, 0);
   --netlify-color: rgb(1, 72, 71);
   --gatsby-color: rebeccapurple;
   --opi-color: #d22630;
   --up-color: rgb(0, 82, 155);
+}
+
+/* the brand colours, lifted to read on dark */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --adapt-color: #f2efe9;
+    --netlify-color: #4fd1c5;
+    --gatsby-color: #a47de0;
+    --opi-color: #ef5a63;
+    --up-color: #5b9bdf;
+  }
 }
 
 .adapt {

@@ -21,7 +21,7 @@
   margin: 0;
   padding: var(--padding-lg) 0;
 
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--border-color);
 }
 
 /* nothing above the first entry but the section title */
@@ -48,8 +48,165 @@
   top: -2px;
 }
 
+.role {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--padding-lg);
+}
+
+.role .date {
+  flex: none;
+  font-family: var(--header-font);
+  font-size: var(--h4-size);
+  color: var(--text-accent-color);
+  text-align: right;
+}
+
 .job-title {
   color: var(--text-accent-color);
   margin: 0;
   padding: 0;
+}
+.container > p.resume {
+  padding: 0 0 var(--padding-md);
+  text-align: center;
+  font-size: var(--text-md);
+}
+
+.resume a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  color: var(--text-accent-color);
+  /* the running-text highlighter (typography.css) goes on the words, not under the icon */
+  background: none;
+}
+
+.resume a span {
+  --ink: var(--link-ink);
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 0.1em no-repeat,
+    linear-gradient(var(--highlight-soft), var(--highlight-soft)) 0 100% / 100% 0 no-repeat;
+  transition: background-size 120ms ease-out;
+}
+
+.resume a:is(:hover, :focus-visible) span {
+  background-size: 100% 0.1em, 100% 0.45em;
+}
+
+.icon {
+  display: block;
+  flex: none;
+}
+
+.arrow {
+  transition: transform 200ms var(--ease-fn);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .resume a:hover .arrow {
+    animation: resume-arrow 900ms ease-in-out infinite;
+  }
+}
+
+.resume a:focus-visible .arrow {
+  transform: translateY(1px);
+}
+
+@keyframes resume-arrow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+
+.experience ul.artifacts {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--padding-md);
+  margin: var(--padding-xl) 0 var(--padding-md);
+  padding: var(--padding-xl) 0 0;
+  list-style: none;
+}
+
+/* short rule, so it doesn't read as the divider between roles */
+.experience ul.artifacts::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.artifacts li {
+  margin: 0;
+  padding: 0;
+}
+
+/* numbered like footnotes: index, small thumbnail, then title and note */
+.artifact {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: center;
+  gap: var(--padding-md);
+  color: inherit;
+  text-decoration: none;
+}
+
+.artifact-image {
+  margin: 0;
+  max-width: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.91;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* no og:image: a quiet tile */
+span.artifact-image {
+  display: block;
+  background: var(--border-color);
+}
+
+.artifact-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+/* same highlighter as links in running text */
+.artifact-title {
+  --ink: var(--link-ink);
+
+  font-family: var(--header-font);
+  line-height: 1.25;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 0.1em no-repeat,
+    linear-gradient(var(--highlight-soft), var(--highlight-soft)) 0 100% / 100% 0 no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 120ms ease-out;
+}
+
+.artifact:is(:hover, :focus-visible) .artifact-title {
+  background-size: 100% 0.1em, 100% 0.45em;
+}
+
+.artifact-note {
+  font-size: var(--text-s);
+  color: var(--text-accent-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artifact-title { transition: none; }
+}
+
+.artifact-date {
+  font-size: var(--text-xs);
+  color: var(--text-accent-color);
+  font-variant-numeric: tabular-nums;
 }

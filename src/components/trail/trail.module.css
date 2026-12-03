@@ -1,5 +1,5 @@
 .scene {
-  --ink: #161616;
+  --ink: var(--scene-ink);
 
   display: block;
   grid-column: 1 / -1;

@@ -7,8 +7,9 @@
  * Everything is seeded/deterministic and rendered to SVG markup at build time;
  * CSS (sea.module.css) handles the (very slow) motion.
  */
+import { paint } from './palette'
 
-export const PAPER = '#fefefe'
+export const PAPER = paint('paper')
 
 const rng = (seed: number) => () => (seed = (seed * 16807) % 2147483647) / 2147483647
 export const r = (n: number) => Math.round(n * 10) / 10

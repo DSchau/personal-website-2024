@@ -8,7 +8,7 @@ import yaml from '@rollup/plugin-yaml';
 import react from "@astrojs/react";
 import rehypePrettyCode from "rehype-pretty-code";
 import cloudflare from "@astrojs/cloudflare";
-import { unified } from "@astrojs/markdown-remark";
+import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import icon from "astro-icon";
 
@@ -212,6 +212,28 @@ function rehypeCallToAction() {
   };
 }
 
+// Link each section heading to itself (GitHub-style `#misc-metadata`
+// anchors) so a section can be shared. Runs after rehypeHeadingIds, which
+// gives headings the same github-slugger ids GitHub uses
+function rehypeHeadingAnchors() {
+  // a heading that already holds a link can't be wrapped in another one
+  const hasLink = (node) => node.tagName === 'a' || node.children?.some(hasLink);
+  return function (tree) {
+    (function walk(node) {
+      if (node.type === 'element' && /^h[2-6]$/.test(node.tagName) && typeof node.properties?.id === 'string' && !hasLink(node)) {
+        node.children = [{
+          type: 'element',
+          tagName: 'a',
+          properties: { href: `#${node.properties.id}`, className: ['heading-anchor'] },
+          children: node.children,
+        }];
+        return;
+      }
+      node.children?.forEach(walk);
+    })(tree);
+  };
+}
+
 function remarkModifiedTime() {
   return function (_, file) {
     const filepath = file.history[0];
@@ -276,7 +298,7 @@ export default defineConfig({
     // remark/rehype plugins below
     processor: unified({
       remarkPlugins: [remarkModifiedTime],
-      rehypePlugins: [rehypeMarkdownImageSizes, rehypeCallToAction, [rehypePrettyCode, {
+      rehypePlugins: [rehypeMarkdownImageSizes, rehypeCallToAction, rehypeHeadingIds, rehypeHeadingAnchors, [rehypePrettyCode, {
         theme: 'dracula',
         onVisitLine(node) {
           // Prevent lines from collapsing in `display: grid` mode, and

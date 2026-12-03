@@ -12,7 +12,12 @@
  * Seeded/deterministic, rendered to SVG markup at build time; CSS
  * (moonlit-sea.module.css) handles the motion.
  */
-import { PAPER, r } from '@/components/sea/scene'
+import { paint } from '@/components/sea/palette'
+import { r } from '@/components/sea/scene'
+
+const PAPER = paint('paper')
+const GLOW_INK = paint('glow')
+const STAR = paint('star')
 import type { Ocean } from '@/components/sea/ocean'
 
 const rng = (seed: number) => () => (seed = (seed * 16807) % 2147483647) / 2147483647
@@ -51,7 +56,7 @@ function sky() {
 }
 
 /** a soft paper glow (fades the sky's rules out smoothly): used around the moon and each star */
-const GLOW = `<radialGradient id="glow"><stop offset="0" stop-color="${PAPER}" stop-opacity="1"/><stop offset=".35" stop-color="${PAPER}" stop-opacity=".75"/><stop offset="1" stop-color="${PAPER}" stop-opacity="0"/></radialGradient>`
+const GLOW = `<radialGradient id="glow"><stop offset="0" stop-color="${GLOW_INK}" stop-opacity="1"/><stop offset=".35" stop-color="${GLOW_INK}" stop-opacity=".75"/><stop offset="1" stop-color="${GLOW_INK}" stop-opacity="0"/></radialGradient>`
 
 /** paper stars cut out of the ink sky, in a few groups so they can twinkle out of step */
 function stars(rnd: () => number) {
@@ -93,7 +98,7 @@ function moon() {
       // the dark disc: earthshine, engraved
       `<circle cx="${x}" cy="${y}" r="${R}" fill="${PAPER}" stroke-width=".5"/><path d="${dark}" stroke-width=".8" opacity=".75"/>` +
       // the lit crescent, its outer edge inked
-      `<g mask="url(#crescent)"><circle cx="${x}" cy="${y}" r="${R}" fill="${PAPER}" stroke-width="1.1"/></g>`,
+      `<g mask="url(#crescent)"><circle cx="${x}" cy="${y}" r="${R}" fill="${STAR}" stroke-width="1.1"/></g>`,
   }
 }
 

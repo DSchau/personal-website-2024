@@ -1,4 +1,7 @@
+/* light by default; dark follows the OS (no toggle). Components read these, so they flip with it */
 :root {
+  color-scheme: light dark;
+
   --text-color: #222;
   --text-accent-color: #444;
   --bg-color: #fefefe;
@@ -10,6 +13,26 @@
   --button-border-color: #002046;
   --success-color: #166534;
   --error-color: #b91c1c;
+  /* links in running text: an underline a little bluer than the highlighter */
+  --link-ink: color-mix(in oklab, var(--highlight), #2563eb 35%);
+  /* the highlighter and washes multiply onto light paper (and screen onto dark) */
+  --blend: multiply;
+
+  /* the illustrations (see components/sea/palette.ts, which these mirror: tests/palette.test.mjs) */
+  --paper: #fefefe;
+  --scene-ink: #161616;
+  --water-ink: #1c294d;
+  --grass-ink: #34552b;
+  --wash-sky: #fbe7d6;
+  --wash-sun: #f4c3a0;
+  --wash-water: #e1ebee;
+  --wash-grass: #e6ecda;
+  --sun-fill: #f2bb93;
+  --wash-blend: multiply;
+  --night-ink: #161616;
+  --star: #fefefe;
+  --glow: #fefefe;
+  --night-sea: #161616;
 
   /* Geist Serif comes in a single weight: set serif text at 400, never bold */
   --header-font: var(--font-geist-serif, 'Times New Roman', Times, serif);
@@ -40,4 +63,38 @@
   --content-width: min(65ch, 100%);
 
   --ease-fn: cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+/* night: warm off-white ink on near-black paper; accents stay blue (and amber), lifted to read on dark */
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --text-color: #e6e2d9;
+    --text-accent-color: #b3aea4;
+    --bg-color: #111214;
+    --border-color: #2a2c31;
+    --highlight: #1e3a8a;
+    --highlight-soft: #172554;
+
+    --button-color: #9dbcf5;
+    --button-border-color: #c3d6fa;
+    --success-color: #86efac;
+    --error-color: #fca5a5;
+    --link-ink: #6d95ee;
+    --blend: screen;
+
+    --paper: #111214;
+    --scene-ink: #e4dfd4;
+    --water-ink: #a9bdf0;
+    --grass-ink: #9cc48a;
+    --wash-sky: #5a2f55;
+    --wash-sun: #8a4a26;
+    --wash-water: #17385c;
+    --wash-grass: #1f4326;
+    --sun-fill: #d98552;
+    --wash-blend: screen;
+    --night-ink: #34426e;
+    --star: #fff4d6;
+    --glow: #262d48;
+    --night-sea: #93a6d6;
+  }
 }

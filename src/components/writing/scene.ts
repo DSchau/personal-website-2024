@@ -14,8 +14,8 @@
  * Seeded/deterministic, rendered to SVG markup at build time; CSS
  * (writing.module.css) writes the top line and drifts the waves.
  */
+import { paint } from '@/components/sea/palette'
 import { r } from '@/components/sea/scene'
-import { WATER_INK } from '@/components/sea/wash'
 
 const rng = (seed: number) => () => (seed = (seed * 16807) % 2147483647) / 2147483647
 
@@ -35,12 +35,10 @@ const smooth = (a: number, b: number, t: number) => { const u = Math.min(1, Math
 
 export interface Row { d: string; hatch: string; width: number; wl: number; writing: boolean; base: number; ink: string }
 
-const INK = '#161616'
-
-/** mix two #rrggbb colours */
-const mix = (a: string, b: string, t: number) => {
-  const c = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16)
-  return '#' + [0, 1, 2].map(i => Math.round(lerp(c(a, i), c(b, i), t)).toString(16).padStart(2, '0')).join('')
+/** the ink, turning toward the water's by `t` (as CSS, so it follows the colour scheme) */
+const ink = (t: number) => {
+  const p = Math.round(t * 100)
+  return p <= 0 ? paint('scene-ink') : p >= 100 ? paint('water-ink') : `color-mix(in srgb, ${paint('water-ink')} ${p}%, ${paint('scene-ink')})`
 }
 
 function row(k: number, rnd: () => number): Row {
@@ -121,7 +119,7 @@ function row(k: number, rnd: () => number): Row {
 
   return { d, hatch, width: r(lerp(0.55, 1.1, t ** 1.2) * 100) / 100, wl: r(2 * Math.PI * R), writing: sea < 0.5, base: r(base),
     // as the writing becomes sea, its ink turns the homepage water's indigo (sea/wash.ts)
-    ink: mix(INK, WATER_INK, smooth(0.15, 0.7, sea)) }
+    ink: ink(smooth(0.15, 0.7, sea)) }
 }
 
 export function writingScene(): Row[] {
