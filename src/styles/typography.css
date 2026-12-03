@@ -180,6 +180,34 @@ a[data-footnote-backref] {
 }
 
 /* offset jump targets so they land below the sticky nav (~2.75rem) with room to spare */
-[id^='user-content-fn'] {
+[id^='user-content-fn'],
+:is(h2, h3, h4, h5, h6)[id] {
   scroll-margin-top: calc(2.75rem + var(--padding-xl));
+}
+
+/* markdown headings link to themselves (rehypeHeadingAnchors); read as plain
+   headings, with a quiet # that shows on hover/focus (always on touch) */
+.heading-anchor {
+  color: inherit;
+  text-decoration: none;
+}
+
+.heading-anchor::after {
+  content: '#';
+  margin-left: 0.35em;
+  opacity: 0;
+  color: color-mix(in srgb, var(--text-color) 40%, transparent);
+  transition: opacity 120ms ease;
+}
+
+.heading-anchor:hover::after,
+.heading-anchor:focus-visible::after,
+:target > .heading-anchor::after {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .heading-anchor::after {
+    opacity: 1;
+  }
 }

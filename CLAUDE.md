@@ -96,6 +96,7 @@ Uses **Astro Content Collections** with the Content Layer API (defined in `src/c
 **Rehype Configuration**:
 - `rehype-pretty-code` with Dracula theme for syntax highlighting
 - Custom visitors for empty lines and highlighted lines
+- `rehypeHeadingAnchors()` wraps each h2–h6 in a link to its own id (GitHub-style slugs from `rehypeHeadingIds`, e.g. `/posts/readme/#misc-metadata`), with a hover `#` styled in `typography.css`
 
 ### GitHub Integration
 Uses Octokit (`src/lib/octokit.ts`) with modified plugin configuration (excludes throttling plugin):
