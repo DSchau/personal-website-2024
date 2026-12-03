@@ -77,7 +77,6 @@
 .resume a {
   display: inline-flex;
   align-items: center;
-  gap: 0.4em;
   color: var(--text-accent-color);
   /* the running-text highlighter (typography.css) goes on the words, not under the icon */
   background: none;
@@ -93,30 +92,6 @@
 
 .resume a:is(:hover, :focus-visible) span {
   background-size: 100% 0.1em, 100% 0.45em;
-}
-
-.icon {
-  display: block;
-  flex: none;
-}
-
-.arrow {
-  transition: transform 200ms var(--ease-fn);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .resume a:hover .arrow {
-    animation: resume-arrow 900ms ease-in-out infinite;
-  }
-}
-
-.resume a:focus-visible .arrow {
-  transform: translateY(1px);
-}
-
-@keyframes resume-arrow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(2px); }
 }
 
 .experience ul.artifacts {
