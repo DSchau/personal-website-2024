@@ -6,6 +6,7 @@ import work from '@/assets/work.yaml'
 import profile from '@/assets/profile.yaml'
 
 import { Company } from '@/components/company/company.tsx'
+import { Icon } from '@/components/icon/icon.tsx'
 
 import mastra from '@/assets/logos/mastra.svg'
 import adapt from '@/assets/logos/adapt.svg'
@@ -94,7 +95,7 @@ interface Artifact { title: string; href: string; date: Date; note?: string }
 <Layout title="Work" scene="trail" copy={profile.summary}>
 	<div class={styles.container}>
 		<h2 class="section-title">My work</h2>
-		<p class={styles.resume}><a href="/resume.pdf" download="dustin-schau-resume.pdf"><svg class={styles.icon} viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g class={styles.arrow}><path d="M8 2v8" /><path d="M5 7l3 3 3-3" /></g><path d="M3 13h10" /></svg><span>Download résumé</span></a></p>
+		<p class={styles.resume}><a href="/resume.pdf" target="_blank" rel="noopener"><Icon name="external" /><span>Résumé (PDF)</span></a></p>
 		<ul>
 			{
 				processedWork.map((experience: any) => {
