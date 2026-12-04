@@ -12,7 +12,7 @@
 .navigation {
   --glass: color-mix(in srgb, var(--bg-color) 72%, transparent);
 
-  padding: var(--padding-s) var(--padding-lg) var(--padding-md);
+  padding: var(--padding-md) var(--padding-lg) calc(var(--padding-md) + var(--padding-s));
   /* room between the rule and the page below it */
   margin-bottom: calc(var(--padding-xl) + var(--padding-md));
 
