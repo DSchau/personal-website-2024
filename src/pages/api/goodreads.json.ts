@@ -4,6 +4,8 @@ import {
   getCurrentlyReading,
   getFavoriteBooks,
   getReadBooks,
+  groupReadsByYear,
+  isCompletedRead,
   type GoodreadsBook,
 } from "../../lib/goodreads";
 
@@ -44,7 +46,18 @@ export const GET: APIRoute = async function GET({ url }) {
     books = [];
   }
 
-  return new Response(JSON.stringify({ shelf, count: books.length, books }), {
+  // Per-year totals for the read history, newest year first. Books without
+  // a finish date aren't counted.
+  const years =
+    shelf === "read"
+      ? groupReadsByYear(books.filter(isCompletedRead)).map(({ year, books: yearBooks, pages }) => ({
+          year,
+          books: yearBooks.length,
+          pages,
+        }))
+      : undefined;
+
+  return new Response(JSON.stringify({ shelf, count: books.length, years, books }), {
     status: books.length > 0 ? 200 : 503,
     headers: {
       "Content-Type": "application/json",

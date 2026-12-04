@@ -1,4 +1,5 @@
 import books from "@/data/books.json";
+import { groupReadsByYear as groupByYear, type ReadsByYear as YearGroup } from "./reads-by-year";
 
 // Goodreads retired its public shelf RSS feeds, so read history and
 // favorites come from a library export checked in as src/data/books.json
@@ -23,10 +24,7 @@ export interface GoodreadsBook {
 
 export type CompletedRead = GoodreadsBook & { dateRead: string };
 
-export interface ReadsByYear {
-  year: number;
-  books: CompletedRead[];
-}
+export type ReadsByYear = YearGroup<CompletedRead>;
 
 const library: GoodreadsBook[] = books;
 
@@ -136,24 +134,7 @@ export async function getCurrentlyReading(): Promise<GoodreadsBook[]> {
 }
 
 export function groupReadsByYear(books: CompletedRead[]): ReadsByYear[] {
-  const groups = new Map<number, CompletedRead[]>();
-
-  for (const book of books) {
-    const year = new Date(book.dateRead).getUTCFullYear();
-    if (Number.isNaN(year)) {
-      continue;
-    }
-    const list = groups.get(year);
-    if (list) {
-      list.push(book);
-    } else {
-      groups.set(year, [book]);
-    }
-  }
-
-  return [...groups.entries()]
-    .sort((a, b) => b[0] - a[0])
-    .map(([year, yearBooks]) => ({ year, books: yearBooks }));
+  return groupByYear(books);
 }
 
 // Goodreads/Amazon cover URLs embed the rendered size as `_SX###_` or
