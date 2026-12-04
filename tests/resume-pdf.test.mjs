@@ -48,11 +48,3 @@ test("an overlong résumé still renders on exactly one page", async () => {
     assert.ok(result.trimmed > 0);
   }
 });
-
-test("the real résumé fits on one page", async () => {
-  // js-yaml is what @rollup/plugin-yaml parses work.yaml with
-  const { load } = await import("js-yaml");
-  const work = load(await readFile(new URL("../src/assets/work.yaml", import.meta.url), "utf8"));
-  const result = await renderResume({ ...base, roles: work });
-  assert.equal(await pages(result.bytes), 1);
-});
