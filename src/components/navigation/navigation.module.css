@@ -59,6 +59,52 @@
   margin-inline: -0.5em;
 }
 
+/*
+  When the links don't fit (phones), a soft shade at either end shows there's
+  more to scroll to. nav-overflow.ts sets the data attributes from the
+  scroll position; the shade sits on the ul's clipped edge (it overhangs the
+  column by its 0.5em focus gutter). Light mode shades with ink, dark mode
+  with light, so it reads as an edge on either paper.
+*/
+.scroller {
+  --nav-shade: rgba(0, 0, 0, 0.16);
+  position: relative;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  .scroller {
+    --nav-shade: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.scroller::before,
+.scroller::after {
+  content: '';
+  position: absolute;
+  /* the full height of the bar, past the nav's own padding */
+  top: calc(-1 * var(--padding-s));
+  bottom: calc(-1 * var(--padding-md));
+  width: 2.5rem;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms var(--ease-fn);
+}
+
+.scroller::before {
+  left: -0.5em;
+  background: linear-gradient(to right, var(--nav-shade), transparent);
+}
+
+.scroller::after {
+  right: -0.5em;
+  background: linear-gradient(to left, var(--nav-shade), transparent);
+}
+
+.scroller[data-more-start]::before,
+.scroller[data-more-end]::after {
+  opacity: 1;
+}
+
 .navigation li {
   list-style-type: none;
   white-space: nowrap;

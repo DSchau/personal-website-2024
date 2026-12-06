@@ -25,6 +25,7 @@ const isActive = (link: Link, pathname: string) => {
 export function Navigation({ pathname }: Props) {
   return (
     <nav className={styles.navigation} data-headroom>
+      <div className={styles.scroller} data-nav-scroller>
       <ul>
         {
           links.map((link: Link) => {
@@ -42,6 +43,7 @@ export function Navigation({ pathname }: Props) {
           })
         }
       </ul>
+      </div>
     </nav>
   )
 }
