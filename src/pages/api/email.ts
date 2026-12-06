@@ -2,6 +2,7 @@ import { type APIRoute } from "astro";
 import { Resend } from 'resend'
 import { RESEND_API_KEY, TURNSTILE_SECRET_KEY } from "astro:env/server";
 import { validateSender } from "../../lib/contact-email";
+import { renderContactEmail } from "../../lib/contact-email-template";
 import { TURNSTILE_FIELD, TURNSTILE_TEST_SECRET, verifyTurnstile } from "../../lib/turnstile";
 
 const resend = new Resend(RESEND_API_KEY)
@@ -50,16 +51,20 @@ export const POST: APIRoute = async ({ request }) => {
         status: sender.status
       })
     }
+    const { subject, html, text } = renderContactEmail({
+      name,
+      email: sender.email,
+      message,
+      receivedAt: new Date(),
+      country: request.headers.get('CF-IPCountry'),
+    })
     const { error } = await resend.emails.send({
       from: `Website Contact Form <website@dschau.dev>`,
       to: ['website@dustinschau.com'],
       replyTo: sender.email,
-      subject: `Hello from website | ${name}`,
-      html: `
-        <h2>Received an e-mail from dustinschau.com</h2>
-        <h3>From: <a href="mailto:${sender.email}">${name} (${sender.email})</h3>
-        <p>${message}</p>
-      `
+      subject,
+      html,
+      text,
     })
   
     if (error) {

@@ -72,7 +72,7 @@ Uses **Astro Content Collections** with the Content Layer API (defined in `src/c
   - Requires a Cloudflare Turnstile token (`src/lib/turnstile.ts`), checked with siteverify before anything else. The form loads the widget on first focus (so it costs the homepage nothing until used) with `appearance: 'interaction-only'`, so it's invisible unless Cloudflare wants a click. The widget is "dustinschau.com contact form" (managed mode, allowed on dustinschau.com and the workers.dev URL); `astro dev` uses Cloudflare's always-pass test keys, and `astro preview` on localhost can't get a real token
   - Email validation with normalization, MX record checks, and disposable email detection (`src/lib/contact-email.ts`); invalid input returns 400, an upstream DNS/Resend failure returns 502
   - Uses Cloudflare DNS API for MX lookups
-  - Sends formatted emails to website owner
+  - Sends me an HTML email (plus a plain-text part) built by `src/lib/contact-email-template.ts`: table layout with inline styles, dark mode for clients that support it, everything the sender typed HTML-escaped and never linkified, and the sender's country from Cloudflare's `CF-IPCountry` header
 
 **Résumé PDF** (`/resume.pdf`, linked from `/work`):
 - Prerendered by `src/pages/resume.pdf.ts` from the data behind `/work`: `work.yaml`, `contact.yaml`, `meta.yaml`, and `profile.yaml` (headline, location, and the summary that's also the `/work` intro)
