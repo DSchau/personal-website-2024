@@ -54,50 +54,65 @@
   align-items: center;
   column-gap: clamp(1rem, 5vw, 2.25rem);
   overflow-x: auto;
-  /* the scroller clips at its padding box; this gutter keeps the end links' focus rings whole */
-  padding-inline: 0.5em;
-  margin-inline: -0.5em;
+  scrollbar-width: none;
+  /*
+    The row scrolls edge to edge of the window, like the glass behind it, so
+    links slide off the screen's edge rather than being cut off inside the
+    column; the padding keeps the links where the column starts. It also
+    leaves room for the end links' focus rings.
+  */
+  margin-inline: calc(50% - 50vw);
+  padding-inline: calc(50vw - 50%);
+}
+
+.navigation ul::-webkit-scrollbar {
+  display: none;
 }
 
 /*
-  When the links don't fit (phones), a soft shade at either end shows there's
-  more to scroll to. nav-overflow.ts sets the data attributes from the
-  scroll position; the shade sits on the ul's clipped edge (it overhangs the
-  column by its 0.5em focus gutter). Light mode shades with ink, dark mode
-  with light, so it reads as an edge on either paper.
+  When the links don't fit (phones), a soft shade at the screen's edge shows
+  there's more to scroll to. nav-overflow.ts sets the data attributes from
+  the scroll position. Light mode shades with ink, dark mode with light; the
+  eased stops keep it from reading as a band.
 */
 .scroller {
-  --nav-shade: rgba(0, 0, 0, 0.16);
+  --nav-shade: 0 0 0;
+  --nav-shade-alpha: 0.14;
   position: relative;
 }
 
 @media screen and (prefers-color-scheme: dark) {
   .scroller {
-    --nav-shade: rgba(255, 255, 255, 0.16);
+    --nav-shade: 255 255 255;
+    --nav-shade-alpha: 0.12;
   }
 }
 
 .scroller::before,
 .scroller::after {
+  --fade: rgb(var(--nav-shade) / var(--nav-shade-alpha)),
+    rgb(var(--nav-shade) / calc(var(--nav-shade-alpha) * 0.55)) 30%,
+    rgb(var(--nav-shade) / calc(var(--nav-shade-alpha) * 0.2)) 60%,
+    rgb(var(--nav-shade) / 0);
   content: '';
   position: absolute;
   /* the full height of the bar, past the nav's own padding */
   top: calc(-1 * var(--padding-s));
   bottom: calc(-1 * var(--padding-md));
-  width: 2.5rem;
+  width: 3.5rem;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 160ms var(--ease-fn);
+  transition: opacity 200ms var(--ease-fn);
 }
 
 .scroller::before {
-  left: -0.5em;
-  background: linear-gradient(to right, var(--nav-shade), transparent);
+  left: calc(50% - 50vw);
+  background: linear-gradient(to right, var(--fade));
 }
 
 .scroller::after {
-  right: -0.5em;
-  background: linear-gradient(to left, var(--nav-shade), transparent);
+  right: calc(50% - 50vw);
+  background: linear-gradient(to left, var(--fade));
 }
 
 .scroller[data-more-start]::before,
