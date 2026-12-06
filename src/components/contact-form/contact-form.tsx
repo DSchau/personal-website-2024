@@ -53,6 +53,8 @@ const delay = (duration: number) => new Promise(resolve => {
 
 export function ContactForm() {
   const [status, setStatus] = useState(Status.idle)
+  // Turnstile is showing its checkbox
+  const [needsCheck, setNeedsCheck] = useState(false)
   const formEl = useRef(null)
   const challengeEl = useRef<HTMLDivElement>(null)
   const widget = useRef<Promise<{ turnstile: Turnstile; id: string }> | null>(null)
@@ -68,6 +70,8 @@ export function ContactForm() {
         action: 'contact',
         appearance: 'interaction-only',
         theme: 'auto',
+        'before-interactive-callback': () => setNeedsCheck(true),
+        'after-interactive-callback': () => setNeedsCheck(false),
         callback: (token: string) => {
           const waiters = tokenWaiters.current
           tokenWaiters.current = []
@@ -145,7 +149,7 @@ export function ContactForm() {
       case Status.failed:
           return 'Failed. E-mail me@dustinschau.com';
       case Status.in_progress:
-        return 'Sending message';
+        return needsCheck ? 'Tick the box above to send' : 'Sending message';
       default:
         return 'Send message'
     }
