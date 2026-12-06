@@ -13,7 +13,7 @@
   display: inline-block;
   width: 100%;
 
-  padding: var(--padding-md) var(--padding-lg);
+  padding: var(--padding-md) 0.75rem;
   margin: var(--padding-s);
 }
 
@@ -40,6 +40,12 @@ input[name="name"] {
 
 /* side by side, the name field is too narrow to type in on phones */
 @media only screen and (max-width: 480px) {
+  /* the page already has side padding; don't inset the fields further */
+  .container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   .fields {
     flex-direction: column;
   }
