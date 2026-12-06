@@ -156,7 +156,7 @@ export function ContactForm() {
   }
   return (
     <form className={styles.container} name="contact-me" action="/api/email" method="POST" onSubmit={submit} onFocus={() => prepareWidget().catch(() => {})} ref={formEl}>
-      <div className={styles.row}>
+      <div className={`${styles.row} ${styles.fields}`}>
         <input name="name" type="text" placeholder="Your name" autoComplete="name" required />
         <input name="email" type="email" placeholder="Your e-mail" autoComplete="email" required />
       </div>
