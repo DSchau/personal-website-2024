@@ -75,3 +75,9 @@ input[name="name"] {
   opacity: 0.7;
   cursor: not-allowed;
 }
+/* holds the Turnstile widget, which only shows when Cloudflare needs a click */
+.challenge {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--padding-md);
+}

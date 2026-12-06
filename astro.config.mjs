@@ -259,7 +259,11 @@ export default defineConfig({
   env: {
     schema: {
       GITHUB_TOKEN: envField.string({ context: "server", access: "secret" }),
-      RESEND_API_KEY: envField.string({ context: "server", access: "secret" })
+      RESEND_API_KEY: envField.string({ context: "server", access: "secret" }),
+      // a Worker secret, only read at runtime: optional so the build doesn't
+      // need it. Without it /api/email rejects every message (except in dev,
+      // which uses Turnstile's test secret)
+      TURNSTILE_SECRET_KEY: envField.string({ context: "server", access: "secret", optional: true })
     },
     validateSecrets: true
   },

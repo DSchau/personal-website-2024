@@ -1,7 +1,8 @@
 import { type APIRoute } from "astro";
 import { Resend } from 'resend'
-import { RESEND_API_KEY } from "astro:env/server";
+import { RESEND_API_KEY, TURNSTILE_SECRET_KEY } from "astro:env/server";
 import { validateSender } from "../../lib/contact-email";
+import { TURNSTILE_FIELD, TURNSTILE_TEST_SECRET, verifyTurnstile } from "../../lib/turnstile";
 
 const resend = new Resend(RESEND_API_KEY)
 
@@ -23,6 +24,21 @@ export const POST: APIRoute = async ({ request }) => {
           status: 400
         }
       )
+    }
+
+    // checked first, so bots are turned away before any DNS lookups
+    const challenge = await verifyTurnstile({
+      token: String(formData.get(TURNSTILE_FIELD) ?? ''),
+      secret: TURNSTILE_SECRET_KEY ?? (import.meta.env.DEV ? TURNSTILE_TEST_SECRET : undefined),
+      remoteip: request.headers.get('CF-Connecting-IP'),
+    })
+
+    if (!challenge.ok) {
+      return new Response(JSON.stringify({
+        error: challenge.error
+      }), {
+        status: challenge.status
+      })
     }
 
     const sender = await validateSender(email)

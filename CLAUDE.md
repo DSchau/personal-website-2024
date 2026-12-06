@@ -28,6 +28,7 @@ Books come from Goodreads, which hides shelf pages from signed-out visitors and 
 Required environment variables (see `.env.sample`):
 - `GITHUB_TOKEN` - Used by GitHub API (Octokit) to fetch repository data (commit counts, recent commits) for the footer
 - `RESEND_API_KEY` - Used for contact form email functionality via Resend
+- `TURNSTILE_SECRET_KEY` (optional) - Cloudflare Turnstile secret for the contact form. Set as a Worker secret only (`wrangler secret put`), not a build variable; without it `/api/email` rejects every message, except in `astro dev`, which falls back to Turnstile's test secret
 
 These are configured in `astro.config.mjs` under `env.schema` using Astro's typed environment system (`astro:env/server` and `astro:env/client`).
 
@@ -68,6 +69,7 @@ Uses **Astro Content Collections** with the Content Layer API (defined in `src/c
   - `Layout.astro` emits og:image/twitter:image for every page via its `image` prop, defaulting to an `/api/og.png` card from the page title and description (`src/lib/og-image.ts` builds the URL); posts pass tags and excerpt, `/books` passes the prerendered `/og/books.png`
 
 - `/api/email.ts` - Contact form submission endpoint using Resend
+  - Requires a Cloudflare Turnstile token (`src/lib/turnstile.ts`), checked with siteverify before anything else. The form loads the widget on first focus (so it costs the homepage nothing until used) with `appearance: 'interaction-only'`, so it's invisible unless Cloudflare wants a click. The widget is "dustinschau.com contact form" (managed mode, allowed on dustinschau.com and the workers.dev URL); `astro dev` uses Cloudflare's always-pass test keys, and `astro preview` on localhost can't get a real token
   - Email validation with normalization, MX record checks, and disposable email detection (`src/lib/contact-email.ts`); invalid input returns 400, an upstream DNS/Resend failure returns 502
   - Uses Cloudflare DNS API for MX lookups
   - Sends formatted emails to website owner
@@ -144,6 +146,6 @@ The adapter writes both trailing-slash variants of each source path to `_redirec
 - `compressHTML: true` keeps Astro's HTML-aware whitespace handling (Astro 7 defaults to JSX-style stripping, which removes spaces between inline elements)
 - Endpoints with a file extension (e.g. `/api/og.png`) can't be requested with a trailing slash since Astro 6
 - OG images are generated at runtime with custom fonts, not prerendered
-- Contact form has sophisticated email validation to prevent spam (normalization, MX records, disposable email detection)
+- Contact form spam protection: Cloudflare Turnstile, then email validation (normalization, MX records, disposable email detection)
 - Blog posts support both `date` and `lastModified` (from git) frontmatter fields
 - The Octokit instance has the throttling plugin removed to avoid compatibility issues
