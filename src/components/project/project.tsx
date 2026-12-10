@@ -2,6 +2,7 @@ import styles from './project.module.css';
 import { Icon } from '@/components/icon/icon.tsx';
 
 import { Tags } from '@/components/tags/tags.tsx';
+import { renderRepoDescription } from '@/lib/repo-description.ts';
 
 interface Props {
   createdAt: string;
@@ -27,7 +28,7 @@ export function Project({ createdAt, description, name, url, repositoryTopics, s
         <a href={url}>{name}</a>
       </h3>
       <div className={styles.content}>
-        <p className={styles.description}>{description}</p>
+        <p className={styles.description} dangerouslySetInnerHTML={{ __html: renderRepoDescription(description) }} />
         <Tags list={repositoryTopics?.nodes.map(node => {
           return {
             label: node.topic.name
