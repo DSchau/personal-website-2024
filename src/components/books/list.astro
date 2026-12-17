@@ -1,20 +1,29 @@
 ---
-import type { ReadsByYear } from "@/lib/goodreads";
+import type { CompletedRead, ReadsByYear } from "@/lib/goodreads";
 import { resizeCover } from "@/lib/goodreads";
 
 interface Props {
   groups: ReadsByYear[];
   total: number;
+  // books the hero above already shows: their covers reuse the hero's image
+  // URL, so the browser fetches each once
+  shown?: CompletedRead[];
 }
 
-const { groups, total } = Astro.props;
-
-function formatRating(rating: number): string {
-  return "★".repeat(rating);
-}
+const { groups, total, shown = [] } = Astro.props;
+const inHero = new Set(shown);
 
 function shortTitle(title: string): string {
   return title.replace(/\s+\(.*\)$/, "");
+}
+
+// dateRead is a calendar date (YYYY-MM-DD), so format it in UTC to keep the day
+const finished = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
+// Like Goodreads' Year in Books, one cover per year is shown large: the
+// year's latest read from my favorites shelf, or else its latest 5-star read.
+function standout(books: CompletedRead[]): CompletedRead | undefined {
+  return books.find((book) => book.shelves.includes("favorites")) ?? books.find((book) => book.rating === 5);
 }
 
 // Prerendered, so this is the build's year (UTC, matching groupReadsByYear).
@@ -27,52 +36,72 @@ const currentYear = new Date().getUTCFullYear();
     {total.toLocaleString("en-US")} books
   </p>
 
-  {groups.map((group) => (
-    <section class="year-group" aria-labelledby={`year-${group.year}`}>
-      <h4 class="year" id={`year-${group.year}`}>
-        <span class="year-number">{group.year}</span>
-        <span class="year-meta">
-          <span class="chunk">{group.books.length.toLocaleString("en-US")} {group.books.length === 1 ? "book" : "books"}</span>
-          {group.pages > 0 && (
-            <span class="chunk"><span class="slash" aria-hidden="true">/</span>{group.pages.toLocaleString("en-US")} pages</span>
-          )}
-          {group.year === currentYear && <span class="chunk">so far</span>}
-        </span>
-      </h4>
-      <ul class="rows">
-        {group.books.map((book) => (
-          <li class="row">
-            {book.imageUrl ? (
-              <img
-                class="thumb"
-                src={resizeCover(book.imageUrl, 120)}
-                alt=""
-                width="40"
-                height="60"
-                loading="lazy"
-              />
-            ) : (
-              <span class="thumb thumb-empty" aria-hidden="true"></span>
+  {groups.map((group) => {
+    const featured = standout(group.books);
+    return (
+      <section class="year-group" aria-labelledby={`year-${group.year}`}>
+        <h4 class="year" id={`year-${group.year}`}>
+          <span class="year-number">{group.year}</span>
+          <span class="year-meta">
+            <span class="chunk">{group.books.length.toLocaleString("en-US")} {group.books.length === 1 ? "book" : "books"}</span>
+            {group.pages > 0 && (
+              <span class="chunk"><span class="slash" aria-hidden="true">/</span>{group.pages.toLocaleString("en-US")} pages</span>
             )}
-            <div class="copy">
-              <a class="title" href={book.link}>{shortTitle(book.title)}</a>
-              <p class="author">{book.author}</p>
-            </div>
-            <span class="rating" role="img" aria-label={book.rating > 0 ? `${book.rating} out of 5` : "Unrated"}>
-              {book.rating > 0 ? formatRating(book.rating) : ""}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  ))}
+            {group.year === currentYear && <span class="chunk">so far</span>}
+          </span>
+        </h4>
+        <ul class="covers">
+          {group.books.map((book) => {
+            const big = book === featured;
+            const title = shortTitle(book.title);
+            return (
+              <li class:list={["tile", { big }]}>
+                <a class="cover" href={book.link} aria-label={`${title} by ${book.author}`}>
+                  {book.imageUrl ? (
+                    <img
+                      src={resizeCover(book.imageUrl, big || inHero.has(book) ? 475 : 320)}
+                      alt=""
+                      width="200"
+                      height="300"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <span class="blank" aria-hidden="true">
+                      <span class="blank-title">{title}</span>
+                      <span class="blank-author">{book.author}</span>
+                    </span>
+                  )}
+                </a>
+                <p class="meta">
+                  {book.rating > 0 && (
+                    <span class="stars" role="img" aria-label={`Rated ${book.rating} out of 5`}>
+                      <span aria-hidden="true">{"★".repeat(book.rating)}</span><span class="unlit" aria-hidden="true">{"★".repeat(5 - book.rating)}</span>
+                    </span>
+                  )}
+                  <span class="facts">
+                    {book.pageCount > 0 && <span class="chunk">{book.pageCount.toLocaleString("en-US")} pages</span>}
+                    <span class="chunk">
+                      <span class="visually-hidden">Finished </span>
+                      <time datetime={book.dateRead}>{finished.format(new Date(book.dateRead))}</time>
+                    </span>
+                  </span>
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  })}
 </section>
 
 <style>
+  /* the page section around this already pads the sides */
   .reads {
-    max-width: 48rem;
+    max-width: 60rem;
     margin: 0 auto;
-    padding: 0 var(--padding-lg) var(--padding-xl);
+    padding: 0 0 var(--padding-xl);
   }
 
   .lede {
@@ -84,7 +113,7 @@ const currentYear = new Date().getUTCFullYear();
   }
 
   .year-group {
-    margin-top: var(--padding-xl);
+    margin-top: calc(var(--padding-xl) * 2);
   }
 
   /* the counts sit under the year on phones and beside it from 480px, the
@@ -93,7 +122,9 @@ const currentYear = new Date().getUTCFullYear();
     display: flex;
     flex-direction: column;
     row-gap: 0.2rem;
-    margin: 0 0 var(--padding-md);
+    margin: 0 0 var(--padding-lg);
+    padding-bottom: var(--padding-md);
+    border-bottom: 1px solid var(--border-color);
     font-family: var(--header-font);
     font-size: var(--h3-size);
     font-weight: 400;
@@ -128,83 +159,140 @@ const currentYear = new Date().getUTCFullYear();
     opacity: 0.45;
   }
 
-  .rows {
+  /*
+    A packed grid of covers, Goodreads' Year in Books style: standouts take a
+    2x2 cell and `dense` lets the smaller covers fill in around them, so the
+    wall stays tight while the order still reads newest first.
+  */
+  .covers {
+    /* three across on phones, up to six on wide screens */
+    --cover-min: clamp(4rem, 19vw, 7.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--cover-min), 1fr));
+    grid-auto-flow: row dense;
+    column-gap: clamp(0.6rem, 2.5vw, 1.5rem);
+    row-gap: 1.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--border-color);
   }
 
-  .row {
-    display: grid;
-    grid-template-columns: 40px 1fr;
-    grid-template-areas:
-      "thumb copy"
-      "thumb meta";
-    column-gap: var(--padding-lg);
-    row-gap: 0.15rem;
-    align-items: start;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .thumb {
-    grid-area: thumb;
-    width: 40px;
-    height: 60px;
-    margin: 0;
-    object-fit: cover;
-    border-radius: 2px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-    background: var(--border-color);
-  }
-
-  .thumb-empty {
-    display: block;
-  }
-
-  .copy {
-    grid-area: copy;
+  .tile {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    margin: 0;
   }
 
-  .title {
+  .tile.big {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  /* covers vary a little in shape; each sits on the bottom of a 2:3 box, so
+     a row of them shares a shelf line and nothing shifts as they load */
+  .cover {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    aspect-ratio: 2 / 3;
+    border-radius: 3px;
+    transition: translate 200ms var(--ease-fn);
+  }
+
+  .cover:hover {
+    translate: 0 -3px;
+  }
+
+  .cover:focus-visible {
+    outline: 2px solid var(--button-color);
+    outline-offset: 4px;
+  }
+
+  .cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    object-fit: contain;
+    object-position: bottom;
+    border-radius: 2px;
+    /* follows the cover's own edges, not the 2:3 box */
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.12)) drop-shadow(0 6px 12px rgb(0 0 0 / 0.14));
+  }
+
+  .blank {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.3rem;
+    width: 100%;
+    height: 100%;
+    padding: 0.6rem;
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    background: var(--input-bg);
     color: var(--text-color);
-    font-weight: 600;
-    font-size: var(--text-md);
-    text-decoration: none;
   }
 
-  .title:hover {
-    text-decoration: underline;
-    text-decoration-skip: ink;
-  }
-
-  .author {
-    margin: 0.1rem 0 0;
+  .blank-title {
+    font-family: var(--header-font);
     font-size: var(--text-s);
-    color: var(--text-accent-color);
+    line-height: 1.25;
   }
 
-  .rating {
-    grid-area: meta;
+  .blank-author {
     font-size: var(--text-xs);
     color: var(--text-accent-color);
-    letter-spacing: 0.06em;
+  }
+
+  .meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    margin: 0.55rem 0 0;
+    font-size: var(--text-xs);
+    line-height: 1.35;
+    color: var(--text-accent-color);
+  }
+
+  .big .meta {
+    font-size: var(--text-s);
+  }
+
+  .stars {
+    letter-spacing: 0.08em;
+    color: var(--text-color);
     white-space: nowrap;
   }
 
-  @media only screen and (min-width: 768px) {
-    .row {
-      grid-template-columns: 40px minmax(0, 1fr) 4.25rem;
-      grid-template-areas: "thumb copy rating";
-      align-items: center;
+  .unlit {
+    opacity: 0.25;
+  }
+
+  /* pages and the finish date share a line when there's room */
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.6em;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cover {
+      transition: none;
     }
 
-    .rating {
-      grid-area: rating;
-      font-size: var(--text-s);
-      text-align: right;
+    .cover:hover {
+      translate: none;
     }
   }
 </style>
