@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro check && astro build",
+    "build": "node scripts/ensure-full-history.mjs && astro check && astro build",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "preview": "astro preview",
     "astro": "astro",
@@ -31,7 +31,6 @@
     "gemoji": "^8.1.0",
     "marked": "^18.1.0",
     "medium-zoom": "^1.1.0",
-    "octokit": "^5.0.5",
     "pdf-lib": "^1.17.1",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",

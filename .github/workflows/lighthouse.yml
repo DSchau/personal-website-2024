@@ -26,6 +26,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+        with:
+          # full history for post "Updated" dates and the footer's commit stats
+          fetch-depth: 0
       # reads the pnpm version from package.json's packageManager field
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v7
@@ -33,13 +36,10 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # The build reaches GitHub for the footer's commit stats; with a dummy
-      # token it falls back to placeholders, same as a local build. The
-      # contact form's Resend key is only read at runtime, but the build needs
-      # it set.
+      # The contact form's Resend key is only read at runtime, but the build
+      # needs it set.
       - run: pnpm run build
         env:
-          GITHUB_TOKEN: dummy
           RESEND_API_KEY: dummy
       - name: Run Lighthouse CI
         run: pnpm dlx @lhci/cli@0.15.1 autorun

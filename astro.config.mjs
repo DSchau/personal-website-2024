@@ -258,7 +258,6 @@ export default defineConfig({
   },
   env: {
     schema: {
-      GITHUB_TOKEN: envField.string({ context: "server", access: "secret" }),
       RESEND_API_KEY: envField.string({ context: "server", access: "secret" }),
       // a Worker secret, only read at runtime: optional so the build doesn't
       // need it. Without it /api/email rejects every message (except in dev,
@@ -329,7 +328,7 @@ export default defineConfig({
     // 'cloudflare-binding', transforms through the Images binding at runtime)
     imageService: 'compile',
     // prerender in Node like Astro 5 did: workerd can't see build-time env
-    // (.env / CI variables) that the prerendered footer needs (GITHUB_TOKEN)
+    // (.env / CI variables), and the prerendered footer reads git history
     prerenderEnvironment: 'node',
   })
 });

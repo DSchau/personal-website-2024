@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Use **pnpm** only (`pnpm install`, `pnpm run …`); the version is pinned in `package.json`'s `packageManager`. Don't use npm or yarn: a second lockfile drifts from `pnpm-lock.yaml`. Install-script and peer-range settings live in `pnpm-workspace.yaml`.
 
 - `pnpm run dev` - Start local dev server at `localhost:4321`
-- `pnpm run build` - Type check with `astro check`, then build production site to `./dist/`
+- `pnpm run build` - Fetch full git history if the clone is shallow, type check with `astro check`, then build production site to `./dist/`
 - `pnpm test` - Node's test runner over `tests/*.test.mjs`
 - `pnpm run test:layout` - Playwright layout checks in `tests/layout/` against `dist/client` (run `pnpm run build` first; `pnpm exec playwright install chromium` once). They check element bounds at the phone widths, not just page `scrollWidth`. Screenshot baselines are Linux-only, so other platforms skip them; refresh with `--update-snapshots`, which needs Linux.
 - `pnpm run preview` - Preview the production build locally in Cloudflare's `workerd` runtime (run `pnpm run build` first)
@@ -26,7 +26,6 @@ Books come from Goodreads, which hides shelf pages from signed-out visitors and 
 ## Environment Variables
 
 Required environment variables (see `.env.sample`):
-- `GITHUB_TOKEN` - Used by GitHub API (Octokit) to fetch repository data (commit counts, recent commits) for the footer
 - `RESEND_API_KEY` - Used for contact form email functionality via Resend
 - `TURNSTILE_SECRET_KEY` (optional) - Cloudflare Turnstile secret for the contact form. Set as a Worker secret only (`wrangler secret put`), not a build variable; without it `/api/email` rejects every message, except in `astro dev`, which falls back to Turnstile's test secret
 
@@ -37,7 +36,7 @@ These are configured in `astro.config.mjs` under `env.schema` using Astro's type
 ### Framework & Rendering
 - **Astro 7** with SSR mode (`output: 'server'`) deployed to Cloudflare Workers
 - Mix of **prerendered static pages** (blog posts) and **server-rendered pages** (OG images, contact form API)
-- Prerendering runs in Node (`prerenderEnvironment: 'node'`) so build-time env vars like `GITHUB_TOKEN` are visible to the prerendered footer
+- Prerendering runs in Node (`prerenderEnvironment: 'node'`) so build-time env vars are visible and the prerendered header/footer can read git history
 - **React components** via `@astrojs/react` for interactive UI (navigation, forms, etc.)
 - Path aliases configured with `@/*` pointing to `./src/*`
 
@@ -105,10 +104,9 @@ Uses **Astro Content Collections** with the Content Layer API (defined in `src/c
 - `rehypeHeadingAnchors()` wraps each h2–h6 in a link to its own id (GitHub-style slugs from `rehypeHeadingIds`, e.g. `/posts/readme/#misc-metadata`), with a hover `#` styled in `typography.css`
 
 ### GitHub Integration
-Uses Octokit (`src/lib/octokit.ts`) with modified plugin configuration (excludes throttling plugin):
-- `getCommitCount()` - Fetches total commit count for repository stats
-- `getMostRecentCommit()` - Gets last commit date for footer display
-- Both called in `Layout.astro` to populate footer with repository metadata
+No GitHub token or API client:
+- `getGitStats()` (`src/lib/git-history.ts`) reads commits this year, lifetime commits and the last commit date from the local clone, once per build. `Layout.astro` passes them to the header and footer. CI clones are shallow (Cloudflare Workers Builds included), so `pnpm run build` first runs `scripts/ensure-full-history.mjs` (`git fetch --unshallow`; the repo is public); if history is still shallow, the stats are left out rather than wrong
+- `getRepositories()` (`src/lib/get-repositories.ts`) reads the pinned repos from the public `github.com/dschau` profile page (GraphQL `pinnedItems` needs auth), then each repo's details from the unauthenticated REST API (60 requests/hour per IP; this makes 6, once per build). On failure the homepage hides the section
 
 ### Styling
 - Typeface: **Geist Serif** (vercel.com/font, OFL) for all headings/serif text, `system-ui` for body. It's self-hosted via Astro's Fonts API (`fonts` in `astro.config.mjs`, `<Font>` in `Layout.astro`) as `--font-geist-serif`, aliased to `--header-font`. It has a single weight (400): never bold it. Its `ELSH` axis swaps dot shapes (0 circle, 25 square, 50 triangle, 75 heart), used for the section-title hover. OG images use `src/assets/fonts/GeistSerif-Regular.ttf`; SVG diagrams shown as `<img>` embed a glyph subset (`@font-face` data URI)
@@ -148,4 +146,3 @@ The adapter writes both trailing-slash variants of each source path to `_redirec
 - OG images are generated at runtime with custom fonts, not prerendered
 - Contact form spam protection: Cloudflare Turnstile, then email validation (normalization, MX records, disposable email detection)
 - Blog posts support both `date` and `lastModified` (from git) frontmatter fields
-- The Octokit instance has the throttling plugin removed to avoid compatibility issues

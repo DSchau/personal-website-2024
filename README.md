@@ -12,13 +12,7 @@ pnpm create astro@latest --template minimal
 
 ## 🔑 Environment variables
 
-`GITHUB_TOKEN` must be a fine-grained personal access token (not classic).
-
-| Setting | Value |
-| :------ | :---- |
-| Repository access | `DSchau/personal-website-2024` |
-| Contents | Read-only |
-| Metadata | Read-only (required) |
+No GitHub token is needed. Commit stats come from the local git history, and pinned repositories come from the public profile page plus the unauthenticated REST API.
 
 ## 📰 RSS feed
 

@@ -1,8 +1,6 @@
 ---
 import { Layout as LayoutComponent } from "@/components/layout/layout";
-import { getCommitCount } from '@/lib/get-commit-count.ts';
-import { getMostRecentCommit } from "@/lib/get-most-recent-commit";
-import { getTotalCommitCount } from '@/lib/get-total-commit-count.ts';
+import { getGitStats } from '@/lib/git-history.ts';
 import metayaml from '@/assets/meta.yaml'
 import { marked } from 'marked'
 import { ogImageUrl } from '@/lib/og-image'
@@ -10,16 +8,7 @@ import { Font } from 'astro:assets'
 
 const pathname = new URL(Astro.request.url).pathname.slice(1)
 
-const gitHubArgs = {
-	owner: 'dschau',
-	repo: 'personal-website-2024'
-}
-
-const [commits, totalCommits, updated] = await Promise.all([
-	getCommitCount(gitHubArgs, 0),
-	getTotalCommitCount(gitHubArgs, 0),
-	getMostRecentCommit(gitHubArgs, new Date())
-])
+const { commitsThisYear: commits, totalCommits, updated } = getGitStats()
 
 const { title, description, showHeader, showCopy, copy, meta = [], byline, photo, display, scene, canonical, image } = Astro.props
 

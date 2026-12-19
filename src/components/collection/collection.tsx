@@ -7,7 +7,8 @@ import styles from './collection.module.css';
 type Post = CollectionEntry<"posts">
 
 interface Props {
-  items: Post[];
+  // posts by default; anything with an id when a custom renderer is given
+  items: Post[] | { id: string | number }[];
   renderer?: FunctionComponent<any>;
 }
 
@@ -20,7 +21,7 @@ export function Collection({ items = [], renderer = PostPreview }: Props) {
   return (
     <ul className={styles.collection}>
       {
-        items.map((item: Post) => (
+        items.map((item) => (
           <li className={styles.item} key={item.id}>
             <Item key={item.id} {...item} />
           </li>
