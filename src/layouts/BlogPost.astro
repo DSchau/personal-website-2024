@@ -9,12 +9,13 @@ import styles from './blog-post.module.css'
 
 interface Props {
   className?: string;
+  slug: string;
   frontmatter: CollectionEntry<'posts'>['data'] & {
     lastModified: string
   }
 }
 
-const { frontmatter } = Astro.props;
+const { slug, frontmatter } = Astro.props;
 
 // short dates, matching the /posts list (e.g. "Jul 13, 2017")
 const formatDate = (date: string | Date) => new Date(date).toLocaleDateString('en-us', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' })
@@ -44,6 +45,9 @@ const shouldDisplayEdited = isoDate(frontmatter.lastModified) > isoDate(frontmat
     <Image src={frontmatter.featuredImage} class={[styles.full, styles.hero].join(' ')} alt={"A preview for a blog post"} />
   )}
   <slot />
+  <footer class={styles.views} data-views data-slug={slug} aria-live="polite">
+    This post has been viewed <span data-views-count></span> times
+  </footer>
 </article>
 
 <style is:global>
@@ -60,6 +64,28 @@ const shouldDisplayEdited = isoDate(frontmatter.lastModified) > isoDate(frontmat
 <script>
   import mediumZoom from 'medium-zoom';
   mediumZoom('article p > img', { margin: 24, background: 'rgba(0,0,0,0.8)' });
+
+  // Count this view and show the total. Posts are prerendered, so the
+  // count has to be fetched at runtime. On any failure (no D1 binding,
+  // offline) the footer just disappears instead of showing a stale number.
+  const viewsEl = document.querySelector<HTMLElement>('[data-views]');
+  const countEl = viewsEl?.querySelector<HTMLElement>('[data-views-count]');
+  if (viewsEl && countEl && viewsEl.dataset.slug) {
+    fetch('/api/views', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slug: viewsEl.dataset.slug }),
+      keepalive: true,
+      cache: 'no-store',
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(res.statusText))))
+      .then((data: { count?: number }) => {
+        if (typeof data.count === 'number') {
+          countEl.textContent = data.count.toLocaleString('en-US');
+        }
+      })
+      .catch(() => viewsEl.remove());
+  }
 
   // collapsed <details> would print as just their summary: open them for the printout, then put them back
   let opened: HTMLDetailsElement[] = [];

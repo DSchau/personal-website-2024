@@ -99,6 +99,23 @@
   text-align: left;
 }
 
+/* the Geocities visitor counter, grown up: a quiet hairline-ruled footer
+   under the article, filled in by /api/views after load. The label is in
+   the prerendered HTML, so only the number arrives late */
+.views {
+  margin-top: 3rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 0.6rem;
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--text-color) 40%, transparent);
+}
+
 /* secondary to the publish date: same small caps as the dateline, but quieter */
 .updated {
   margin: 0;

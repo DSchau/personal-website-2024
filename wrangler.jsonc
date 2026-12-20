@@ -14,5 +14,15 @@
     { "pattern": "dustinschau.com/*", "zone_name": "dustinschau.com" }
   ],
   // keep the *.workers.dev URL for testing
-  "workers_dev": true
+  "workers_dev": true,
+  // Per-post view counts (src/pages/api/views.ts), one row per slug.
+  // Apply migrations with (CI=true skips the confirmation prompt):
+  //   CI=true pnpm exec wrangler d1 migrations apply page-views --remote
+  "d1_databases": [
+    {
+      "binding": "VIEWS_DB",
+      "database_name": "page-views",
+      "database_id": "9075f533-05cd-4bcb-b98d-243dff550207"
+    }
+  ]
 }
