@@ -46,7 +46,7 @@ const { Content, remarkPluginFrontmatter } = await render(entry);
     content: `${site?.href}posts/${entry.id}/`
   }
 ]}>
-  <MarkdownPostLayout slug={entry.id} frontmatter={Object.assign({}, remarkPluginFrontmatter, entry.data) as any}>
+  <MarkdownPostLayout frontmatter={Object.assign({}, remarkPluginFrontmatter, entry.data) as any}>
     <Content />
   </MarkdownPostLayout>
 </Layout>
