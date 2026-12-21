@@ -1,13 +1,13 @@
 ---
-import Layout from '@/layouts/Layout.astro'
+import PlainLayout from '@/layouts/PlainLayout.astro'
 
 export const prerender = true
 ---
 
-<Layout
+<PlainLayout
 	title="Kindle setup"
 	description="Set up Send to Kindle so the book bot can e-mail books to your Kindle: find your @kindle.com address and approve kindle@dschau.dev."
-	meta={[{ name: 'robots', content: 'noindex' }]}
+	noindex
 >
 	<div class="container">
 		<h1>Kindle setup</h1>
@@ -59,7 +59,7 @@ export const prerender = true
 			<li>Books over about 25 MB can't be e-mailed to a Kindle; the bot texts the file instead.</li>
 		</ul>
 	</div>
-</Layout>
+</PlainLayout>
 
 <style>
 	.container {
