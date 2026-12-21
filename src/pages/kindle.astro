@@ -27,6 +27,12 @@ export const prerender = true
 			address like <code>you_ab12cd@kindle.com</code> next to each device. It's the same on all
 			your devices. Text that address to the bot when you're done.
 		</p>
+		<figure class="shot">
+			<p class="shot-title">Send-to-Kindle E-Mail Settings</p>
+			<div class="row"><span>Kindle Paperwhite</span><code>you_ab12cd@kindle.com</code></div>
+			<div class="row"><span>Kindle app (iPhone)</span><code>you_ab12cd@kindle.com</code></div>
+			<figcaption>Your address appears next to each device.</figcaption>
+		</figure>
 		<p>
 			Make sure the address has random letters or numbers in it (the <code>_ab12cd</code> part).
 			An address that's just your name makes Amazon hold every book until you click a
@@ -39,6 +45,12 @@ export const prerender = true
 			<code>kindle@dschau.dev</code>. Books from any address not on that list are dropped
 			silently — no error, they just never arrive.
 		</p>
+		<figure class="shot">
+			<p class="shot-title">Approved Personal Document E-Mail List</p>
+			<div class="row"><code>kindle@dschau.dev</code><span>Approved</span></div>
+			<div class="row muted"><span>Add a new approved e-mail address</span><span>Add</span></div>
+			<figcaption>Add <code>kindle@dschau.dev</code> here, then confirm.</figcaption>
+		</figure>
 
 		<h2>3. Text the bot</h2>
 		<p>
@@ -58,14 +70,56 @@ export const prerender = true
 			<li>Check the approved list again — it's the usual cause.</li>
 			<li>Books over about 25 MB can't be e-mailed to a Kindle; the bot texts the file instead.</li>
 		</ul>
+
+		<h2>Using EPUBs</h2>
+		<p>
+			Books arrive as EPUB (or PDF) files. Your Kindle converts them when it downloads them,
+			so they read the same as a book bought from Amazon — just under Docs instead of My
+			Library. No app or extra step needed; open them from the Kindle home screen like any
+			other book.
+		</p>
 	</div>
 </PlainLayout>
 
 <style>
 	.container {
 		margin: 0 auto;
-		padding: 0 var(--padding-lg) var(--padding-lg);
+		padding: 0 var(--padding-xl) var(--padding-xl);
 		max-width: var(--content-width);
+	}
+
+	.container h2 {
+		margin-top: 3rem;
+	}
+
+	.shot {
+		margin: var(--padding-xl) 0;
+		padding: var(--padding-lg);
+		border: 1px solid var(--border-color);
+		border-radius: 8px;
+	}
+
+	.shot-title {
+		font-weight: 600;
+		margin: 0 0 var(--padding-md);
+	}
+
+	.shot .row {
+		display: flex;
+		justify-content: space-between;
+		gap: var(--padding-lg);
+		padding: var(--padding-md) 0;
+		border-top: 1px solid var(--border-color);
+	}
+
+	.shot figcaption {
+		color: var(--text-accent-color);
+		font-size: var(--text-s);
+		margin-top: var(--padding-md);
+	}
+
+	.shot .muted {
+		color: var(--text-accent-color);
 	}
 
 	.button {

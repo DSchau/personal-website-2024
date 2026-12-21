@@ -19,4 +19,9 @@ const { title, description, noindex = false } = Astro.props
 	<body>
 		<slot />
 	</body>
+	<style>
+		body {
+			padding: 3rem var(--padding-xl) 5rem;
+		}
+	</style>
 </html>
