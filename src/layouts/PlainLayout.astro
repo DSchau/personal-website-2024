@@ -20,8 +20,15 @@ const { title, description, noindex = false } = Astro.props
 		<slot />
 	</body>
 	<style>
+		/* The one and only page padding — pages must not add their own. */
 		body {
-			padding: 3rem var(--padding-xl) 5rem;
+			padding: 1.25rem 1rem 2.5rem;
+		}
+
+		@media (min-width: 768px) {
+			body {
+				padding: 2.5rem 1.5rem 4rem;
+			}
 		}
 	</style>
 </html>

@@ -74,49 +74,73 @@ export const prerender = true
 		<h2>Large EPUBs</h2>
 		<p>
 			Books over about 25 MB are too big to e-mail to a Kindle, so the bot texts you the
-			EPUB file instead. Tap it, then share it to the Kindle app (or Apple Books) from the
-			share sheet — it lands in your Kindle library like any other book, no extra setup.
-			You can also upload it yourself at
+			EPUB file instead. To get it on your Kindle: tap the file, hit <strong>Share</strong>,
+			and pick the <strong>Kindle</strong> app. It lands in your Kindle library like any other
+			book — no extra setup. (Apple Books works the same way.) Or upload it yourself at
 			<a href="https://www.amazon.com/sendtokindle">amazon.com/sendtokindle</a> (up to 200 MB).
 		</p>
 	</div>
 </PlainLayout>
 
 <style>
+	/* Padding lives in PlainLayout only — this just centres the measure. */
 	.container {
 		margin: 0 auto;
-		padding: 0 var(--padding-xl) var(--padding-xl);
 		max-width: var(--content-width);
 	}
 
 	.container h2 {
-		margin-top: 3rem;
+		margin-top: 2rem;
 	}
 
 	.shot {
-		margin: var(--padding-xl) 0;
-		padding: var(--padding-lg);
+		margin: 1rem 0;
+		padding: 0.875rem 1rem;
 		border: 1px solid var(--border-color);
 		border-radius: 8px;
+		overflow-wrap: break-word;
 	}
 
 	.shot-title {
 		font-weight: 600;
-		margin: 0 0 var(--padding-md);
+		font-size: 1.05rem;
+		line-height: 1.3;
+		margin: 0 0 0.25rem;
 	}
 
+	/* Stacked on phones: a device label beside a long @kindle.com address
+	   overflows the card, so the address gets its own line and may break. */
 	.shot .row {
-		display: flex;
-		justify-content: space-between;
-		gap: var(--padding-lg);
-		padding: var(--padding-md) 0;
+		display: grid;
+		gap: 0.1rem;
+		padding: 0.625rem 0;
 		border-top: 1px solid var(--border-color);
+		min-width: 0;
+	}
+
+	.shot .row > * {
+		min-width: 0;
+		margin: 0;
+	}
+
+	.shot code {
+		font-size: 0.85em;
+		overflow-wrap: anywhere;
+	}
+
+	@media (min-width: 540px) {
+		.shot .row {
+			display: flex;
+			justify-content: space-between;
+			align-items: baseline;
+			gap: 1rem;
+		}
 	}
 
 	.shot figcaption {
 		color: var(--text-accent-color);
 		font-size: var(--text-s);
-		margin-top: var(--padding-md);
+		margin-top: 0.25rem;
 	}
 
 	.shot .muted {
@@ -125,8 +149,13 @@ export const prerender = true
 
 	.button {
 		display: inline-block;
-		padding: var(--padding-md) var(--padding-xl);
+		max-width: 100%;
+		padding: 0.55rem 1rem;
+		font-size: 0.95rem;
+		line-height: 1.3;
+		text-align: center;
 		border: 1px solid var(--button-border-color);
+		border-radius: 6px;
 		background-color: var(--button-color);
 		color: var(--bg-color);
 		text-decoration: none;
