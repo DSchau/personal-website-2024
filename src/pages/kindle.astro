@@ -1,0 +1,82 @@
+---
+import Layout from '@/layouts/Layout.astro'
+
+export const prerender = true
+---
+
+<Layout
+	title="Kindle setup"
+	description="Set up Send to Kindle so the book bot can e-mail books to your Kindle: find your @kindle.com address and approve kindle@dschau.dev."
+>
+	<div class="container">
+		<h1>Kindle setup</h1>
+		<p>
+			The book bot downloads a book you text it and e-mails it to your Kindle. Amazon only
+			delivers mail from addresses you've approved, so two things need checking in your Amazon
+			account. The address the bot sends from is <code>kindle@dschau.dev</code>.
+		</p>
+
+		<p>
+			<a class="button" href="https://www.amazon.com/sendtokindle/email">Open Send to Kindle settings</a>
+		</p>
+
+		<h2>1. Find your Kindle address</h2>
+		<p>
+			On the Send to Kindle page, under <em>Send-to-Kindle E-Mail Settings</em>, you'll see an
+			address like <code>you_ab12cd@kindle.com</code> next to each device. It's the same on all
+			your devices. Text that address to the bot when you're done.
+		</p>
+		<p>
+			Make sure the address has random letters or numbers in it (the <code>_ab12cd</code> part).
+			An address that's just your name makes Amazon hold every book until you click a
+			“Verify Request” e-mail. Use <em>Edit</em> next to the device to change it.
+		</p>
+
+		<h2>2. Approve the bot's address</h2>
+		<p>
+			On the same page, find <em>Approved Personal Document E-Mail List</em> and add
+			<code>kindle@dschau.dev</code>. Books from any address not on that list are dropped
+			silently — no error, they just never arrive.
+		</p>
+
+		<h2>3. Text the bot</h2>
+		<p>
+			Text the bot your <code>@kindle.com</code> address, then a book title or a Goodreads link.
+			The book shows up in your Kindle library, under Docs, on all your devices.
+		</p>
+
+		<h2>No Kindle?</h2>
+		<p>
+			Text the bot <code>text me</code> and it sends EPUB files by text instead. You can switch
+			any time: text a new <code>@kindle.com</code> address to go back to Kindle, or
+			<code>epub only</code> for text.
+		</p>
+
+		<h2>Not arriving?</h2>
+		<ul>
+			<li>Check the approved list again — it's the usual cause.</li>
+			<li>Books over about 25 MB can't be e-mailed to a Kindle; the bot texts the file instead.</li>
+		</ul>
+	</div>
+</Layout>
+
+<style>
+	.container {
+		margin: 0 auto;
+		padding: 0 var(--padding-lg) var(--padding-lg);
+		max-width: var(--content-width);
+	}
+
+	.button {
+		display: inline-block;
+		padding: var(--padding-md) var(--padding-xl);
+		border: 1px solid var(--button-border-color);
+		background-color: var(--button-color);
+		color: var(--bg-color);
+		text-decoration: none;
+	}
+
+	code {
+		font-size: 0.92em;
+	}
+</style>
