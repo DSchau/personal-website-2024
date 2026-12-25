@@ -1,5 +1,6 @@
 :root {
   --adapt-color: #0f0e0e;
+  --mastra-color: #111111;
   --postman-color: rgb(214, 56, 0);
   --netlify-color: rgb(1, 72, 71);
   --gatsby-color: rebeccapurple;
@@ -11,6 +12,7 @@
 @media screen and (prefers-color-scheme: dark) {
   :root {
     --adapt-color: #f2efe9;
+    --mastra-color: #f2efe9;
     --netlify-color: #4fd1c5;
     --gatsby-color: #a47de0;
     --opi-color: #ef5a63;
@@ -20,6 +22,10 @@
 
 .adapt {
   color: var(--adapt-color);
+}
+
+.mastra {
+  color: var(--mastra-color);
 }
 
 .postman {

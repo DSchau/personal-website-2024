@@ -65,7 +65,7 @@
   display: inline-block;
   vertical-align: middle;
   height: var(--h2-size);
-  width: var(--h2-size);
+  width: auto;
 
   position: relative;
   top: -2px; /* visual center */

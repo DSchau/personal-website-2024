@@ -8,12 +8,10 @@ import profile from '@/assets/profile.yaml'
 import { Company } from '@/components/company/company.tsx'
 import { Icon } from '@/components/icon/icon.tsx'
 
-import mastra from '@/assets/logos/mastra.svg'
-import adapt from '@/assets/logos/adapt.svg'
+import { AdaptLogo, MastraLogo, ObjectPartnersLogo } from '@/components/company/logos'
 import postman from '@/assets/logos/postman.svg'
 import netlify from '@/assets/logos/netlify.svg'
 import gatsby from '@/assets/logos/gatsby.svg'
-import opi from '@/assets/logos/opi.png'
 import up from '@/assets/logos/up.svg'
 
 import styles from './work.module.css'
@@ -24,13 +22,17 @@ import { artifactSlug, artifactThumbnail, THUMB_WIDTH, THUMB_HEIGHT } from '@/li
 export const prerender = true
 
 const LOGOS: { [key: string]: ImageMetadata } = {
-	'Mastra': mastra,
-	'Adapt': adapt,
 	'Postman': postman,
 	'Netlify': netlify,
 	'Gatsby': gatsby,
-	'Object Partners': opi,
 	'Union Pacific': up
+}
+
+// Single-colour marks, inlined so their colour follows light/dark (see logos.tsx)
+const MARKS: { [key: string]: typeof AdaptLogo } = {
+	'Mastra': MastraLogo,
+	'Adapt': AdaptLogo,
+	'Object Partners': ObjectPartnersLogo
 }
 
 // Process markdown in highlights at build time
@@ -103,7 +105,7 @@ interface Artifact { title: string; href: string; date: Date; note?: string }
 						<li class={styles.experience}>
 							<header class={styles.role}>
 								<div>
-									<h3 class={[styles.employer].concat(experience.employer.toLowerCase()).join(' ')}><Company name={experience.employer} logo={LOGOS[experience.employer]} /></h3>
+									<h3 class={[styles.employer].concat(experience.employer.toLowerCase().replace(/\s/g, '-')).join(' ')}><Company name={experience.employer} logo={LOGOS[experience.employer]} mark={MARKS[experience.employer]} /></h3>
 									<h4 class={styles['job-title']}>{experience.title}</h4>
 								</div>
 								<span class={styles.date}>{experience.date}</span>

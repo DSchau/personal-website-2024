@@ -48,6 +48,17 @@
   top: -2px;
 }
 
+/* inlined marks (logos.tsx): keep the height, let the width follow the mark's aspect */
+.employer svg {
+  height: var(--h3-size);
+  width: auto;
+
+  margin: 0;
+  margin-right: var(--padding-md);
+  position: relative;
+  top: -2px;
+}
+
 .role {
   display: flex;
   align-items: center;

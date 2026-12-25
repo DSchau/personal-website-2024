@@ -1,5 +1,5 @@
 import styles from './header.module.css'
-import logo from '@/assets/logos/adapt.svg'
+import { AdaptLogo } from '@/components/company/logos'
 
 interface Props {
   commits: number;
@@ -23,7 +23,7 @@ export function Header({ commits, showCopy = true, copy: customizedCopy, employe
   )
   const byline = customizedByline !== undefined ? customizedByline : (
     <>
-      Product & Engineering Leader{employer && <> at <a className={styles.employer} href="https://adapt.com" target="_blank"><img className={styles.logo} src={logo.src} alt="The logo of my employer Adapt, an AI-native operating system for teams" /> Adapt</a></>}
+      Product & Engineering Leader{employer && <> at <a className={styles.employer} href="https://adapt.com" target="_blank"><AdaptLogo className={styles.logo} /> Adapt</a></>}
     </>
   )
   const titleBlock = (
