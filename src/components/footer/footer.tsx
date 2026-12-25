@@ -101,7 +101,7 @@ export function Footer({ updated, commits }: Props) {
   const updatedDate = updated ? new Date(updated) : undefined
 
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-season-scene="footer">
       <div className={styles.inner}>
         <div>
           <a className={styles.brand} href="/">Dustin Schau</a>

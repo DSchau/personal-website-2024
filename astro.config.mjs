@@ -286,7 +286,7 @@ export default defineConfig({
       variants: [{ src: ['./src/assets/fonts/GeistSerifVF.woff2'], weight: '400', style: 'normal' }],
     },
   }],
-  integrations: [react(), sitemap({ filter: (page) => !page.endsWith('/kindle/') }), icon(), pagesTrailingSlashRedirects()],
+  integrations: [react(), sitemap({ filter: (page) => !page.endsWith('/kindle/') && !page.endsWith('/variations2/') }), icon(), pagesTrailingSlashRedirects()],
   redirects: {
     '/uses': '/posts/uses',
     '/blog': '/posts',

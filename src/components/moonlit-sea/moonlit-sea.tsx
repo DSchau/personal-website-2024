@@ -17,7 +17,7 @@ const config: OceanConfig = { ocean: NIGHT_OCEAN, box: VIEW, align: ALIGN, color
  */
 export function MoonlitSea() {
   return (
-    <div className={styles.scene} data-ocean={JSON.stringify(config)} aria-hidden="true">
+    <div className={styles.scene} data-ocean={JSON.stringify(config)} data-season-scene="night" aria-hidden="true">
       <svg className={styles.layer} viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} preserveAspectRatio={ALIGN}>
         <defs dangerouslySetInnerHTML={{ __html: s.defs }} />
 

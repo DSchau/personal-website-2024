@@ -15,7 +15,7 @@ const WALK = 9 // scene units per second: a stroll
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
 const approach = (v: number, target: number, rate: number, dt: number) => v + (target - v) * Math.min(1, rate * dt)
 
-interface Person { spec: (typeof FAMILY)[number]; pose: Pose; offset: number; wave: number; hop: number; hopV: number; path: SVGPathElement; head: SVGCircleElement }
+interface Person { spec: (typeof FAMILY)[number]; pose: Pose; offset: number; wave: number; hop: number; hopV: number; g: SVGGElement; path: SVGPathElement; head: SVGCircleElement }
 
 export function walk(svg: SVGSVGElement) {
   const root = svg.querySelector<SVGGElement>('[data-family]')
@@ -23,7 +23,7 @@ export function walk(svg: SVGSVGElement) {
 
   const people: Person[] = FAMILY.map(spec => {
     const g = root.querySelector<SVGGElement>(`[data-figure="${spec.id}"]`)!
-    return { spec, pose: restPose(0), offset: spec.offset, wave: 0, hop: 0, hopV: 0, path: g.querySelector('path')!, head: g.querySelector('circle')! }
+    return { spec, pose: restPose(0), offset: spec.offset, wave: 0, hop: 0, hopV: 0, g, path: g.querySelector('path')!, head: g.querySelector('circle')! }
   })
   const [dad, little, , big] = people
 
@@ -136,6 +136,9 @@ export function walk(svg: SVGSVGElement) {
       p.path.setAttribute('d', f.d)
       p.head.setAttribute('cx', String(f.head.cx))
       p.head.setAttribute('cy', String(f.head.cy))
+      // anything a seasonal layer has them wearing follows the head (seasons/decor.ts)
+      p.g.style.setProperty('--hx', String(f.head.cx))
+      p.g.style.setProperty('--hy', String(f.head.cy))
     }
   }
 

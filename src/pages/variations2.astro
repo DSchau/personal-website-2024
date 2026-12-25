@@ -1,0 +1,174 @@
+---
+// Seasonal mockups over the live scenes: not linked anywhere, noindex, left out of the sitemap.
+import '@/styles/globals.css'
+import { Font } from 'astro:assets'
+import { getGitStats } from '@/lib/git-history.ts'
+import { THEMES } from '@/components/variations2/themes.ts'
+import { FooterStage, NightStage, SeaStage } from '@/components/variations2/stages.tsx'
+import { STYLE } from '@/components/seasons/fragments'
+
+export const prerender = true
+
+const { totalCommits, updated } = getGitStats()
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<Font cssVariable="--font-geist-serif" preload />
+		<link rel="icon" type="image/png" href="/favicon.png" />
+		<title>Seasonal variations, take two</title>
+		<style set:html={STYLE}></style>
+	</head>
+	<body>
+		<header class="intro">
+			<h1>Seasonal variations</h1>
+			<p>
+				Holiday versions of the site’s illustrations, drawn over the <em>real</em> scenes: the
+				sea rolls, the gulls fly, the footer is the footer. Each one has a small easter egg, and
+				the note under each tells you where to look. Some only show up if you hover the sun.
+				On the site they switch on by the visitor’s date; preview any page with
+				<code>?season=christmas</code> (or <code>new-year</code>, <code>halloween</code>,
+				<code>birthday</code>, <code>n7</code>, <code>pirate</code>, <code>valentine</code>,
+				<code>pi</code>).
+			</p>
+			<nav aria-label="Themes">
+				{THEMES.map((t) => <a href={`#${t.id}`}>{t.title}</a>)}
+			</nav>
+		</header>
+
+		{THEMES.map((theme) => (
+			<section id={theme.id} aria-labelledby={`${theme.id}-h`}>
+				<div class="col">
+					<h2 id={`${theme.id}-h`}>{theme.title}</h2>
+					<p class="blurb">{theme.blurb}</p>
+				</div>
+				{theme.variations.map((v, i) => (
+					<article id={v.id}>
+						<div class="col caption">
+							<h3>
+								<span class="num">{String.fromCharCode(65 + i)}</span> {v.title}
+							</h3>
+							<p class="meta">{v.where} · {v.window}</p>
+							<p>{v.note}</p>
+							<p class="egg"><span>Easter egg</span> {v.egg}</p>
+							{v.type && <p class="type" style={`font-variation-settings: ${v.type.settings}`}>{v.type.text}</p>}
+						</div>
+						<div class="bleed">
+							{v.stage.kind === 'sea' && <SeaStage decor={v.stage.decor} flags={v.stage.flags} />}
+							{v.stage.kind === 'night' && <NightStage decor={v.stage.decor} flags={v.stage.flags} />}
+							{v.stage.kind === 'footer' && <FooterStage decor={v.stage.decor} flags={v.stage.flags} updated={updated} commits={totalCommits} />}
+						</div>
+					</article>
+				))}
+			</section>
+		))}
+
+
+		<script>
+			import '@/components/sea/ocean-motion.ts'
+			import '@/components/icon/icon-motion.ts'
+			import { fillYear } from '@/components/seasons/year.ts'
+			fillYear(document)
+		</script>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		/* the same as layout.module.css's, so the scenes are sized exactly as on the site */
+		--scene-height: max(170px, 100vw / 6.4);
+	}
+	html {
+		overflow-x: clip;
+	}
+	body {
+		padding: 2.5rem 0 0;
+	}
+
+	.col,
+	.intro {
+		width: min(65ch, 100% - 2rem);
+		margin-inline: auto;
+	}
+	.intro nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1rem;
+		margin-top: 1rem;
+		font-size: var(--text-md);
+	}
+	section {
+		margin-top: 4.5rem;
+	}
+	section > .col {
+		border-top: 1px solid var(--border-color);
+		padding-top: 1.5rem;
+	}
+	h2 {
+		margin: 0;
+	}
+	.blurb {
+		margin: 0.25rem 0 0;
+		color: var(--text-accent-color);
+	}
+	article {
+		margin-top: 2.5rem;
+	}
+	.caption h3 {
+		margin: 0;
+		font-family: var(--header-font);
+		font-weight: 400;
+	}
+	.caption p {
+		margin: 0.35rem 0 0;
+	}
+	.num {
+		display: inline-block;
+		min-width: 1.4em;
+		color: var(--text-accent-color);
+	}
+	.meta {
+		font-size: var(--text-s);
+		color: var(--text-accent-color);
+	}
+	.egg span {
+		font-size: var(--text-xs);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--text-accent-color);
+		margin-right: 0.35em;
+	}
+	.type {
+		font-family: var(--header-font);
+		font-size: 1.6rem;
+		line-height: 1.2;
+	}
+	.outro {
+		margin-top: 4rem;
+		margin-bottom: 3rem;
+	}
+	.bleed {
+		margin-top: 0.75rem;
+	}
+
+	/* ---- stages: the live scene + its seasonal layer (season.css, inlined above via STYLE) ---- */
+	.v2-stage {
+		position: relative;
+		/* the scenes break out of the site's side padding; here they're already full-bleed */
+		--padding-lg: 0px;
+	}
+	.v2-footer {
+		--padding-lg: 1rem;
+	}
+	.v2-footer footer {
+		margin-top: 0;
+	}
+	/* on the site the layer sits inside the scene (and its fade); here it's a sibling */
+	.v2-night-over {
+		-webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%);
+		mask-image: linear-gradient(to bottom, transparent, #000 15%);
+	}
+</style>

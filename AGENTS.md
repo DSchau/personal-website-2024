@@ -108,6 +108,12 @@ No GitHub token or API client:
 - `getGitStats()` (`src/lib/git-history.ts`) reads commits this year, lifetime commits and the last commit date from the local clone, once per build. `Layout.astro` passes them to the header and footer. CI clones are shallow (Cloudflare Workers Builds included), so `pnpm run build` first runs `scripts/ensure-full-history.mjs` (`git fetch --unshallow`; the repo is public); if history is still shallow, the stats are left out rather than wrong
 - `getRepositories()` (`src/lib/get-repositories.ts`) reads the pinned repos from the public `github.com/dschau` profile page (GraphQL `pinnedItems` needs auth), then each repo's details from the unauthenticated REST API (60 requests/hour per IP; this makes 6, once per build). On failure the homepage hides the section
 
+### Seasonal layers
+- On holidays the homepage sea, the footer and the /favorites night get a seasonal layer (snow and a sleigh, fireworks, a jack-o'-lantern sun, N7 Day's mass relay, …), each with a small easter egg
+- Windows live in `src/components/seasons/calendar.ts` and are checked against the **visitor's** local date, so they don't depend on when the site was last deployed. `seasons-client.ts` (in `Layout.astro`'s script) is the only code on every page; on the day it fetches the prerendered `/seasons/<id>-<scene>.svg` (drawings in `decor.ts`, self-contained CSS from `season.css`, built by `fragments.ts`) and inserts it into the scene's `[data-season-scene]` root
+- Things the footer family wear follow them as they walk: `family-walk.ts` sets `--hx`/`--hy` on each figure
+- Preview with `?season=<id>` on any page; `/variations2` (unlisted, noindex) shows them all
+
 ### Styling
 - Typeface: **Geist Serif** (vercel.com/font, OFL) for all headings/serif text, `system-ui` for body. It's self-hosted via Astro's Fonts API (`fonts` in `astro.config.mjs`, `<Font>` in `Layout.astro`) as `--font-geist-serif`, aliased to `--header-font`. It has a single weight (400): never bold it. Its `ELSH` axis swaps dot shapes (0 circle, 25 square, 50 triangle, 75 heart), used for the section-title hover. OG images use `src/assets/fonts/GeistSerif-Regular.ttf`; SVG diagrams shown as `<img>` embed a glyph subset (`@font-face` data URI)
 - Responsive targets include iPhone Duo's Safari viewports: 382, 385 (split view), 594, 669 and 951px wide, with heights down to ~368px

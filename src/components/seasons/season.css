@@ -1,0 +1,272 @@
+/*
+  The seasonal layers' look + motion (decor.ts). Shipped inside each
+  /seasons/*.svg fragment, so it only loads on the day.
+*/
+:root {
+  --season-red: #c0392b;
+  --season-green: #3d7a45;
+  --season-gold: #d9a520;
+  --season-blue: #4a78b8;
+  --season-pink: #e9a3b8;
+  --season-pumpkin: #f0a056;
+  --season-candle: #f2a53a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --season-red: #e8604f;
+    --season-green: #74b27a;
+    --season-gold: #f0c450;
+    --season-blue: #86a9e6;
+    --season-pink: #b5607a;
+    --season-pumpkin: #c46a24;
+    --season-candle: #ffbe55;
+  }
+}
+
+/* laid exactly over the scene it dresses (same viewBox + crop) */
+.season-over {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--scene-ink);
+  stroke-linecap: round;
+  overflow: hidden;
+}
+/* the footer's scene is its last child, clamp-sized (footer.module.css) */
+.season-footer-over {
+  inset: auto 0 0;
+  height: clamp(180px, 21.25vw, 340px);
+}
+
+/* the sun's decorations follow the sun: faint, rise on load, climb on hover (sea.module.css) */
+.season-sundecor {
+  opacity: 0.35;
+  transition: transform 1.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 1.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.season-rise {
+  animation: season-rise 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes season-rise {
+  from { transform: translateY(40px); }
+}
+
+/* snow */
+.season-fall {
+  animation: season-fall 20s linear infinite;
+}
+@keyframes season-fall {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+.season-sway {
+  animation: season-sway 4s ease-in-out infinite alternate;
+}
+@keyframes season-sway {
+  from { transform: translateX(-3px); }
+  to { transform: translateX(3px); }
+}
+
+/* the sleigh, slowly across the homepage sky in the far flock's slot; each deer at a gentle gallop */
+.season-sleigh {
+  animation: season-sleigh 95s linear -30s infinite;
+}
+@keyframes season-sleigh {
+  from { transform: translate(-120px, 8px); }
+  to { transform: translate(1720px, -20px); }
+}
+.season-gallop {
+  animation: season-gallop 0.65s ease-in-out infinite alternate;
+}
+@keyframes season-gallop {
+  from { transform: translateY(0.5px); }
+  to { transform: translateY(-0.7px); }
+}
+
+.season-twinkle {
+  animation: season-twinkle 2.6s ease-in-out infinite;
+}
+@keyframes season-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* fireworks: a launch streak, then the bloom; long rests in between */
+.season-launch {
+  stroke-dasharray: 14 200;
+  stroke-dashoffset: 14;
+  opacity: 0;
+  animation: season-launch 9s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+@keyframes season-launch {
+  0% { stroke-dashoffset: 14; opacity: 0.8; }
+  9% { stroke-dashoffset: -86; opacity: 0.8; }
+  9.1%, 100% { stroke-dashoffset: -86; opacity: 0; }
+}
+.season-launch-late {
+  animation-name: season-launch-late;
+}
+@keyframes season-launch-late {
+  0%, 66% { stroke-dashoffset: 14; opacity: 0; }
+  66.1% { stroke-dashoffset: 14; opacity: 0.8; }
+  70% { stroke-dashoffset: -86; opacity: 0.8; }
+  70.1%, 100% { stroke-dashoffset: -86; opacity: 0; }
+}
+.season-burst {
+  opacity: 0;
+  animation: season-burst 9s ease-out infinite;
+}
+@keyframes season-burst {
+  0%, 9% { transform: scale(0.15); opacity: 0; }
+  10% { opacity: 1; }
+  20% { transform: scale(1); opacity: 1; }
+  36% { transform: scale(1.06) translateY(5px); opacity: 0; }
+  100% { opacity: 0; }
+}
+.season-flash {
+  opacity: 0;
+  animation: season-flash 9s ease-out infinite;
+}
+@keyframes season-flash {
+  0%, 9% { opacity: 0; }
+  12% { opacity: 0.8; }
+  32%, 100% { opacity: 0; }
+}
+.season-year {
+  opacity: 0;
+  animation: season-year 24s ease-out infinite;
+}
+@keyframes season-year {
+  0%, 70% { transform: scale(0.2); opacity: 0; }
+  71% { opacity: 1; }
+  75% { transform: scale(1); opacity: 1; }
+  86% { transform: scale(1.02) translateY(2px); opacity: 1; }
+  94%, 100% { transform: scale(1.04) translateY(7px); opacity: 0; }
+}
+
+/* jack-o'-lantern: the carving lights on hover (see the :has() rules in fragments.ts) */
+.season-carve {
+  fill: var(--scene-ink);
+  transition: fill 0.8s, stroke 0.8s;
+}
+
+/* party hat: tipped on hover */
+.season-hat {
+  transform: rotate(-12deg);
+  transition: transform 0.9s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* balloons rise out of the top of the scene */
+.season-rise-balloon {
+  animation: season-up 40s linear infinite;
+}
+@keyframes season-up {
+  0% { transform: translateY(0); opacity: 0; }
+  6% { opacity: 1; }
+  100% { transform: translate(-30px, -230px); opacity: 1; }
+}
+.season-away {
+  animation-name: season-away;
+}
+@keyframes season-away {
+  0% { transform: translateY(0); opacity: 0; }
+  4% { opacity: 1; }
+  70% { transform: translate(24px, -260px); opacity: 1; }
+  70.1%, 100% { opacity: 0; }
+}
+
+/* Karl rolls in from the Pacific (stage left) */
+.season-fogroll {
+  animation: season-fog 36s ease-in-out infinite alternate;
+}
+@keyframes season-fog {
+  from { transform: translateX(-50px); }
+  to { transform: translateX(40px); }
+}
+
+/* ships */
+.season-drift {
+  animation: season-drift 120s ease-in-out infinite alternate;
+}
+@keyframes season-drift {
+  from { transform: translateX(-80px); }
+  to { transform: translateX(60px); }
+}
+.season-rock {
+  animation: season-rock 5s ease-in-out infinite alternate;
+}
+@keyframes season-rock {
+  from { transform: rotate(-1.4deg) translateY(-0.4px); }
+  to { transform: rotate(1.4deg) translateY(0.6px); }
+}
+.season-flag {
+  animation: season-flag 0.9s ease-in-out infinite alternate;
+}
+@keyframes season-flag {
+  to { transform: skewY(-8deg) scaleX(0.92); }
+}
+
+/* skywriting */
+.season-skywrite {
+  stroke-dasharray: 100 100;
+  animation: season-skywrite 24s linear infinite;
+}
+@keyframes season-skywrite {
+  0% { stroke-dashoffset: 100; opacity: 1; }
+  28% { stroke-dashoffset: 0; opacity: 1; }
+  70% { stroke-dashoffset: 0; opacity: 1; }
+  88%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.season-puff {
+  animation: season-puff 24s linear infinite;
+}
+@keyframes season-puff {
+  0%, 30% { stroke-width: 2.2; }
+  85%, 100% { stroke-width: 4.5; }
+}
+
+/* N7: the relay's rings turn; the Normandy streaks in and jumps, a flash at the core */
+.season-relay-rings {
+  animation: season-turn 18s linear infinite;
+}
+@keyframes season-turn {
+  to { transform: rotate(360deg); }
+}
+.season-jump {
+  opacity: 0;
+  animation: season-jump 36s cubic-bezier(0.5, 0, 0.9, 0.6) 3s infinite;
+}
+@keyframes season-jump {
+  0% { transform: translate(0, 0); opacity: 0; }
+  1% { opacity: 1; }
+  15% { transform: translate(calc(var(--jx) - 24px), -20px); opacity: 1; }
+  16% { transform: translate(var(--jx), -22px); opacity: 0; }
+  100% { transform: translate(var(--jx), -22px); opacity: 0; }
+}
+.season-relay-flash {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: season-relay 36s ease-out 3s infinite;
+}
+@keyframes season-relay {
+  0%, 15.5% { opacity: 0; transform: scale(0.2); }
+  16.2% { opacity: 1; transform: scale(1); }
+  21%, 100% { opacity: 0; transform: scale(1.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .season-over *,
+  [data-wear] * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .season-burst,
+  .season-year { opacity: 1; }
+  .season-skywrite { stroke-dasharray: none; }
+}

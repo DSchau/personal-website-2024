@@ -34,6 +34,8 @@ export function Sea({ bottle = false, tinted = false }: Props) {
   return (
     <div
       className={styles.scene}
+      // the homepage's sea takes the day's seasonal layer (seasons-client.ts); the 404's crop differs, so not it
+      {...tinted && { 'data-season-scene': 'sea' }}
       data-ocean={JSON.stringify({ ocean: HOME_OCEAN, box: BOX, align, ...tinted && { color: WATER_INK } } satisfies OceanConfig)}
       {...bottle
         ? { role: 'img', 'aria-label': 'A message in a bottle drifting on the sea' }
