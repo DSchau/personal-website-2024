@@ -48,8 +48,11 @@
   top: -2px;
 }
 
-/* inlined marks (logos.tsx): keep the height, let the width follow the mark's aspect */
+/* inlined marks (logos.tsx): keep the height, let the width follow the mark's aspect.
+   display must be reset: the global media defaults make svg a centered block */
 .employer svg {
+  display: inline-block;
+  vertical-align: middle;
   height: var(--h3-size);
   width: auto;
 
@@ -57,6 +60,12 @@
   margin-right: var(--padding-md);
   position: relative;
   top: -2px;
+}
+
+/* Mastra's mark is much wider than the square marks: at the same height it
+   would dwarf them, so cap its height a little lower */
+.employer:global(.mastra) svg {
+  height: calc(var(--h3-size) * 0.8);
 }
 
 .role {

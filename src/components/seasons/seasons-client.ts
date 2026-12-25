@@ -7,8 +7,13 @@
 import { SEASONS, seasonOn } from './calendar'
 import { fillYear } from './year'
 
+// forgiving: `?season=New Years`, `newyear`, `Halloween` all match (case, spaces + punctuation ignored, any prefix of 3+)
+const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 const asked = new URLSearchParams(location.search).get('season')
-const season = asked ? SEASONS.find(s => s.id === asked) : seasonOn(new Date())
+const season = asked
+  ? SEASONS.find(s => key(s.id) === key(asked)) ?? SEASONS.find(s => key(asked).length > 2 && (key(s.id).startsWith(key(asked)) || key(asked).startsWith(key(s.id))))
+  : seasonOn(new Date())
+if (asked && !season) console.info(`?season: try one of ${SEASONS.map(s => s.id).join(', ')}`)
 
 if (season) {
   for (const root of document.querySelectorAll<HTMLElement>('[data-season-scene]')) {
