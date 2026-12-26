@@ -62,10 +62,29 @@
   top: -2px;
 }
 
-/* Mastra's mark is much wider than the square marks: at the same height it
-   would dwarf them, so cap its height a little lower */
-.employer:global(.mastra) svg {
-  height: calc(var(--h3-size) * 0.8);
+/* Optical sizing: equal box heights don't read as equal. Thin-line marks
+   (Adapt, Netlify) need a touch more height, solid fills (Postman, the
+   Union Pacific shield) read heavy and come down a little, and Mastra's
+   wide knot would dwarf the square marks at full height. vertical-align:
+   middle keeps the ink centres aligned. */
+.employer [data-logo='Adapt'] {
+  height: calc(var(--h3-size) * 1.05);
+}
+
+.employer [data-logo='Mastra'] {
+  height: calc(var(--h3-size) * 0.9);
+}
+
+.employer [data-logo='Postman'] {
+  height: calc(var(--h3-size) * 0.9);
+}
+
+.employer [data-logo='Object Partners'] {
+  height: calc(var(--h3-size) * 0.95);
+}
+
+.employer [data-logo='Union Pacific'] {
+  height: calc(var(--h3-size) * 0.95);
 }
 
 .role {

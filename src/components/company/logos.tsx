@@ -12,7 +12,9 @@ type LogoProps = SVGProps<SVGSVGElement>
 
 export function AdaptLogo(props: LogoProps) {
   return (
-    <svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" {...props}>
+    // viewBox cropped to the ink (54.3, 40, 403.3 × 432): at the full 512²
+    // the thin strokes sat ~20% smaller than the other marks
+    <svg viewBox="52 38 408 436" fill="currentColor" aria-hidden="true" {...props}>
       <path d="M247.949 470.874C247.949 471.717 247.056 472.26 246.307 471.873L159.904 427.117C159.321 426.815 159.12 426.079 159.469 425.522L245.872 287.799C246.472 286.843 247.949 287.268 247.949 288.396V470.874Z" />
       <path d="M457.479 350.614C458.078 351.584 457.018 352.727 456.006 352.202L302.76 272.779C298.812 270.734 293.952 272.276 291.906 276.224C289.86 280.172 291.401 285.033 295.349 287.08L456.929 370.815C457.738 371.235 457.738 372.392 456.928 372.811L265.695 471.872C264.946 472.26 264.054 471.717 264.054 470.874V283.734C264.054 270.696 271.321 258.744 282.897 252.744L368.49 208.386C369.012 208.115 369.655 208.293 369.964 208.794L457.479 350.614Z" />
       <path d="M145.021 418.246C144.71 418.742 144.071 418.916 143.552 418.647L55.0713 372.811C54.262 372.392 54.2619 371.235 55.0711 370.815L228.789 280.782C229.805 280.255 230.867 281.408 230.258 282.378L145.021 418.246Z" />
@@ -35,7 +37,9 @@ export function MastraLogo(props: LogoProps) {
 
 export function ObjectPartnersLogo(props: LogoProps) {
   return (
-    <svg viewBox="0 0 170 170" fill="currentColor" aria-hidden="true" {...props}>
+    // viewBox cropped to the ink (17.2, 0.9, 138.4 × 168.1): the traced
+    // mark left ~10% of the width as empty space on each side
+    <svg viewBox="15 0 142 170" fill="currentColor" aria-hidden="true" {...props}>
       <g transform="translate(0 170) scale(0.1 -0.1)">
         <path d="M963 1675 c-168 -46 -321 -208 -348 -367 l-6 -38 51 51 c72 72 125
 94 230 94 292 0 425 -286 272 -590 -43 -87 -204 -225 -262 -225 -7 0 -10 113
