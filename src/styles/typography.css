@@ -179,10 +179,10 @@ a[data-footnote-backref] {
   margin-left: var(--padding-s);
 }
 
-/* offset jump targets so they land below the sticky nav (~2.75rem) with room to spare */
+/* offset jump targets so they land below the sticky nav (~3.5rem) with room to spare */
 [id^='user-content-fn'],
 :is(h2, h3, h4, h5, h6)[id] {
-  scroll-margin-top: calc(2.75rem + var(--padding-xl));
+  scroll-margin-top: calc(3.5rem + var(--padding-xl));
 }
 
 /* markdown headings link to themselves (rehypeHeadingAnchors); read as plain
