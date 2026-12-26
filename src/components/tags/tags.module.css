@@ -1,21 +1,28 @@
 .tags {
   list-style-type: none;
-  margin: 0;
+  margin: var(--padding-md) 0 0;
   padding: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--padding-s) var(--padding-md);
 }
 
 .tags[data-size="small"] .tag {
-  padding: var(--padding-xs);
-  margin: var(--padding-xs);
-
   opacity: 0.75;
 }
 
 .tag {
-  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: var(--text-xs);
+  color: var(--text-accent-color);
+}
 
-  padding: var(--padding-s) var(--padding-md);
-  margin: var(--padding-s);
-  border: 1px solid var(--text-accent-color);
+.tag::before {
+  content: "#";
+  color: var(--link-ink);
+}
+
+.tag a {
+  color: inherit;
 }
